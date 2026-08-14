@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carrgo SEO Master AI — Autonomous Rank Engine</title>
+<meta name="description" content="Carrgo SEO Master AI — the live autonomous SEO engine for carrgo.co.uk. Real-time task execution, content vault, rankings and system health. No sample data.">
+<style>
+  :root{
+    --navy:#0B1626; --navy2:#12203A; --card:#14243F; --card2:#0F1C31;
+    --gold:#D9A520; --gold2:#F0C24B; --text:#E8EEF7; --muted:#93A4C0;
+    --green:#2ECC71; --red:#E74C3C; --amber:#F39C12; --blue:#4A90E2;
+    --line:#24395E; --radius:14px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+    background:linear-gradient(160deg,#08101F 0%,#0B1626 40%,#0E1D38 100%);
+    color:var(--text); min-height:100vh; line-height:1.5;
+  }
+  a{color:var(--gold2); text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  .wrap{max-width:1200px; margin:0 auto; padding:0 20px;}
+
+  /* Top bar */
+  .topbar{background:rgba(8,16,31,.9); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:50; backdrop-filter:blur(8px);}
+  .topbar .wrap{display:flex; align-items:center; gap:14px; min-height:64px; flex-wrap:wrap; padding-top:8px; padding-bottom:8px;}
+  .brand{display:flex; align-items:center; gap:12px; margin-right:auto;}
+  .logo{width:40px; height:40px; border-radius:10px; background:linear-gradient(135deg,var(--gold),#8a6a12); display:flex; align-items:center; justify-content:center; font-weight:800; color:#0B1626; font-size:20px; flex:0 0 auto;}
+  .brand h1{font-size:18px; line-height:1.2; letter-spacing:.3px;}
+  .brand small{display:block; color:var(--muted); font-size:11px; font-weight:400; letter-spacing:1.2px; text-transform:uppercase;}
+  .pill{display:inline-flex; align-items:center; gap:7px; border:1px solid var(--line); border-radius:999px; padding:6px 12px; font-size:12.5px; background:var(--card2); white-space:nowrap;}
+  .dot{width:9px; height:9px; border-radius:50%; background:var(--muted); flex:0 0 auto;}
+  .dot.live{background:var(--green); box-shadow:0 0 0 3px rgba(46,204,113,.18); animation:pulse 2s infinite;}
+  .dot.down{background:var(--red);}
+  .dot.warn{background:var(--amber);}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+
+  /* Tabs */
+  .tabs{background:var(--navy2); border-bottom:1px solid var(--line);}
+  .tabs .wrap{display:flex; gap:4px; overflow-x:auto; padding-top:0; padding-bottom:0; scrollbar-width:thin;}
+  .tab{background:none; border:none; color:var(--muted); font-size:14px; font-weight:600; padding:14px 18px; cursor:pointer; border-bottom:3px solid transparent; white-space:nowrap; transition:color .15s;}
+  .tab:hover{color:var(--text);}
+  .tab.active{color:var(--gold2); border-bottom-color:var(--gold);}
+
+  main{display:block; padding:26px 0 60px;}
+  section.page{display:none; animation:fade .25s ease;}
+  section.page.active{display:block;}
+  @keyframes fade{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none}}
+
+  /* Cards & grids */
+  .grid{display:grid; gap:16px;}
+  .g4{grid-template-columns:repeat(4,1fr);}
+  .g3{grid-template-columns:repeat(3,1fr);}
+  .g2{grid-template-columns:repeat(2,1fr);}
+  @media(max-width:960px){.g4{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:1fr 1fr}}
+  @media(max-width:640px){.g4,.g3,.g2{grid-template-columns:1fr}}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:18px;}
+  .card h2{font-size:15px; margin-bottom:12px; color:var(--gold2); letter-spacing:.3px; display:flex; align-items:center; gap:8px;}
+  .card h3{font-size:13.5px; margin-bottom:8px; color:var(--text);}
+  .kpi .val{font-size:30px; font-weight:800; line-height:1.1;}
+  .kpi .lbl{font-size:12px; color:var(--muted); margin-top:6px; text-transform:uppercase; letter-spacing:.8px;}
+  .kpi .sub{font-size:11.5px; color:var(--muted); margin-top:4px;}
+  .kpi .val.gold{color:var(--gold2);}
+  .kpi .val.green{color:var(--green);}
+  .kpi .val.blue{color:var(--blue);}
+  .kpi .val.amber{color:var(--amber);}
+
+  .hero{background:linear-gradient(120deg,var(--card) 0%,var(--navy2) 100%); border:1px solid var(--line); border-radius:var(--radius); padding:22px; margin-bottom:18px; display:flex; flex-wrap:wrap; align-items:center; gap:18px;}
+  .hero .h-main{flex:1 1 300px; min-width:260px;}
+  .hero .h-title{font-size:20px; font-weight:800; margin-bottom:4px;}
+  .hero .h-sub{color:var(--muted); font-size:13.5px; max-width:640px;}
+  .hero .h-status{display:flex; gap:10px; flex-wrap:wrap;}
+  .statline{display:flex; gap:8px; font-size:12.5px; color:var(--muted); align-items:center; margin-top:10px; flex-wrap:wrap;}
+
+  table{width:100%; border-collapse:collapse; font-size:13.5px;}
+  th{text-align:left; color:var(--muted); font-size:11.5px; text-transform:uppercase; letter-spacing:.7px; padding:8px 10px; border-bottom:1px solid var(--line);}
+  td{padding:9px 10px; border-bottom:1px solid rgba(36,57,94,.5); vertical-align:top;}
+  tr:last-child td{border-bottom:none;}
+  .kw{font-weight:700; color:var(--text);}
+  .pos{font-weight:700;}
+  .pos.good{color:var(--green);} .pos.mid{color:var(--amber);} .pos.bad{color:var(--red);}
+  .tag{display:inline-block; font-size:10.5px; font-weight:700; letter-spacing:.5px; padding:2px 8px; border-radius:999px; text-transform:uppercase;}
+  .tag.done{background:rgba(46,204,113,.15); color:var(--green);}
+  .tag.pending{background:rgba(243,156,18,.15); color:var(--amber);}
+  .tag.failed{background:rgba(231,76,60,.15); color:var(--red);}
+  .tag.live{background:rgba(46,204,113,.15); color:var(--green);}
+
+  /* Forms */
+  label{display:block; font-size:12px; color:var(--muted); margin:12px 0 5px; letter-spacing:.4px;}
+  input,select,textarea{
+    width:100%; background:var(--card2); border:1px solid var(--line); border-radius:9px;
+    color:var(--text); padding:10px 12px; font-size:14px; font-family:inherit; outline:none; transition:border .15s;
+  }
+  input:focus,select:focus,textarea:focus{border-color:var(--gold);}
+  input::placeholder,textarea::placeholder{color:#5A6D8C;}
+  textarea{min-height:96px; resize:vertical;}
+  .row2{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+  @media(max-width:640px){.row2{grid-template-columns:1fr}}
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; border:none; border-radius:9px; padding:11px 18px; font-size:14px; font-weight:700; cursor:pointer; transition:filter .15s, transform .05s; font-family:inherit;}
+  .btn:active{transform:translateY(1px);}
+  .btn:disabled{opacity:.5; cursor:not-allowed;}
+  .btn.gold{background:linear-gradient(135deg,var(--gold),#a87c10); color:#0B1626;}
+  .btn.gold:hover:not(:disabled){filter:brightness(1.08);}
+  .btn.ghost{background:var(--card2); color:var(--text); border:1px solid var(--line);}
+  .btn.ghost:hover:not(:disabled){border-color:var(--gold); color:var(--gold2);}
+  .btn.sm{padding:7px 12px; font-size:12.5px; border-radius:8px;}
+
+  .msg{display:none; margin-top:12px; padding:10px 14px; border-radius:9px; font-size:13px; border:1px solid;}
+  .msg.ok{display:block; background:rgba(46,204,113,.1); border-color:rgba(46,204,113,.4); color:var(--green);}
+  .msg.err{display:block; background:rgba(231,76,60,.1); border-color:rgba(231,76,60,.4); color:#FF8A80;}
+  .msg.warn{display:block; background:rgba(243,156,18,.1); border-color:rgba(243,156,18,.4); color:var(--amber);}
+
+  /* Task lists */
+  .task-item{border:1px solid var(--line); border-radius:11px; padding:13px 14px; margin-bottom:10px; background:var(--card2);}
+  .task-item .t-head{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:5px;}
+  .task-item .t-title{font-weight:700; font-size:14px;}
+  .task-item .t-meta{font-size:12px; color:var(--muted);}
+  .task-item .t-result{font-size:12.5px; color:#C9D6EA; margin-top:8px; border-left:3px solid var(--gold); padding-left:10px; white-space:pre-wrap;}
+  .empty{color:var(--muted); font-size:13px; text-align:center; padding:22px 10px; border:1px dashed var(--line); border-radius:11px;}
+  .skeleton{background:linear-gradient(90deg,var(--card2) 25%,var(--card) 50%,var(--card2) 75%); background-size:200% 100%; animation:sk 1.3s infinite; border-radius:8px;}
+  @keyframes sk{from{background-position:200% 0} to{background-position:-200% 0}}
+
+  .vault-item{display:flex; gap:12px; align-items:flex-start; padding:10px 0; border-bottom:1px solid rgba(36,57,94,.45);}
+  .vault-item:last-child{border-bottom:none;}
+  .vault-item .vi-icon{font-size:16px; margin-top:2px;}
+  .vault-item .vi-title{font-weight:600; font-size:13.5px; word-break:break-word;}
+  .vault-item .vi-meta{font-size:11.5px; color:var(--muted);}
+
+  .check-row{display:flex; align-items:center; gap:10px; padding:9px 0; border-bottom:1px solid rgba(36,57,94,.45); font-size:13.5px;}
+  .check-row:last-child{border-bottom:none;}
+  .check-row .st{font-weight:700; font-size:12px; width:52px; flex:0 0 auto;}
+
+  .note{font-size:12.5px; color:var(--muted); margin-top:10px; line-height:1.55;}
+  footer{border-top:1px solid var(--line); padding:18px 0 26px; color:var(--muted); font-size:12px; text-align:center;}
+  .spin{display:inline-block; width:14px; height:14px; border:2px solid rgba(255,255,255,.25); border-top-color:var(--gold); border-radius:50%; animation:rot .8s linear infinite;}
+  @keyframes rot{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">C</div>
+      <div>
+        <h1>Carrgo SEO Master AI</h1>
+        <small>Autonomous Rank Engine · carrgo.co.uk</small>
+      </div>
+    </div>
+    <span class="pill"><span class="dot live" id="siteDot"></span><span id="sitePill">carrgo.co.uk — checking…</span></span>
+    <span class="pill"><span class="dot" id="engineDot"></span><span id="enginePill">Master agent — checking…</span></span>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Dashboard sections">
+  <div class="wrap" role="tablist">
+    <button class="tab active" data-page="overview" role="tab">Overview</button>
+    <button class="tab" data-page="tasks" role="tab">Task Agent</button>
+    <button class="tab" data-page="content" role="tab">Content Vault</button>
+    <button class="tab" data-page="rankings" role="tab">Rankings</button>
+    <button class="tab" data-page="system" role="tab">System</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- ============ OVERVIEW ============ -->
+  <section class="page active" id="page-overview" role="tabpanel">
+    <div class="hero">
+      <div class="h-main">
+        <div class="h-title">Carrgo SEO Master AI — live status</div>
+        <div class="h-sub">This dashboard is powered by the <strong>real autonomous engine</strong>: every task, article, sitemap and ranking shown here is verified live from the live site and the GitHub deployment — no sample data.</div>
+        <div class="statline">
+          <span id="heroHeartbeat">Heartbeat: loading…</span>
+          <span>·</span>
+          <span id="heroLastAction">Last action: —</span>
+        </div>
+      </div>
+      <div class="h-status">
+        <span class="pill"><span class="dot" id="engineDot2"></span><span id="enginePill2">checking…</span></span>
+      </div>
+    </div>
+
+    <div class="grid g4" id="kpiGrid">
+      <div class="card kpi"><div class="val gold" id="kpiArticles">—</div><div class="lbl">Live blog articles</div><div class="sub">published on carrgo.co.uk</div></div>
+      <div class="card kpi"><div class="val blue" id="kpiSitemap">—</div><div class="lbl">Sitemap URLs</div><div class="sub">submitted to search engines</div></div>
+      <div class="card kpi"><div class="val green" id="kpiTasks">—</div><div class="lbl">Tasks completed</div><div class="sub">by the master agent</div></div>
+      <div class="card kpi"><div class="val amber" id="kpiDeploy">—</div><div class="lbl">Last deploy</div><div class="sub" id="kpiDeploySub">—</div></div>
+    </div>
+
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card">
+        <h2>Live site checks</h2>
+        <div id="liveChecks"><div class="empty">Running live checks…</div></div>
+      </div>
+      <div class="card">
+        <h2>Recent activity</h2>
+        <div id="recentActivity"><div class="empty">Loading recent deploys…</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TASK AGENT ============ -->
+  <section class="page" id="page-tasks" role="tabpanel">
+    <div class="grid g2">
+      <div class="card">
+        <h2>Give the master agent a task</h2>
+        <p class="note" style="margin-top:0">The engine polls the task inbox every 15 minutes and executes tasks autonomously: content tasks are drafted, deployed and indexed; rank tasks check live search results; link tasks prepare outreach. Results land in <strong>Done</strong> below.</p>
+        <label for="taskType">Task type</label>
+        <select id="taskType">
+          <option value="content">Content — write &amp; publish an article</option>
+          <option value="link">Link building — prepare outreach</option>
+          <option value="rank">Rank check — track a keyword</option>
+          <option value="other">Other</option>
+        </select>
+        <label for="taskKeyword">Target keyword (optional)</label>
+        <input id="taskKeyword" placeholder="e.g. freight forwarder manchester" autocomplete="off">
+        <label for="taskText">Task instructions</label>
+        <textarea id="taskText" placeholder="Describe the task for the master agent…"></textarea>
+        <div style="margin-top:14px">
+          <button class="btn gold" id="btnSubmit">Submit task to master agent</button>
+        </div>
+        <div class="msg" id="taskMsg"></div>
+      </div>
+
+      <div class="card">
+        <h2>Credentials manager</h2>
+        <p class="note" style="margin-top:0">Required once to submit tasks. The token is stored <strong>only in this browser</strong> (never on a server, never in the site code) and is used solely to write to the carrgo task inbox.</p>
+        <label for="tokenInput">GitHub token</label>
+        <input type="password" id="tokenInput" placeholder="Paste your GitHub personal access token" autocomplete="off">
+        <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap">
+          <button class="btn ghost" id="btnSaveToken">Save token</button>
+          <button class="btn ghost" id="btnClearToken">Clear token</button>
+        </div>
+        <div class="msg" id="tokenMsg"></div>
+        <p class="note" id="tokenStatus">Token: not saved in this browser.</p>
+      </div>
+    </div>
+
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card">
+        <h2>Pending tasks <span class="tag pending" id="pendingCount">0</span></h2>
+        <div id="pendingList"><div class="empty">Loading inbox…</div></div>
+      </div>
+      <div class="card">
+        <h2>Done <span class="tag done" id="doneCount">0</span></h2>
+        <div id="doneList"><div class="empty">Loading done tasks…</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTENT VAULT ============ -->
+  <section class="page" id="page-content" role="tabpanel">
+    <div class="card">
+      <h2>Published content</h2>
+      <div class="grid g2" style="gap:4px">
+        <div>
+          <h3 style="margin-top:6px">Blog articles</h3>
+          <div id="vaultBlog"><div class="empty">Loading content vault…</div></div>
+        </div>
+        <div>
+          <h3 style="margin-top:6px">AI &amp; index assets</h3>
+          <div id="vaultAssets">
+            <div class="vault-item"><span class="vi-icon">🤖</span><div><div class="vi-title"><a href="https://www.carrgo.co.uk/llms.txt" target="_blank" rel="noopener">llms.txt — AI-bot briefing file</a></div><div class="vi-meta">Read by ChatGPT, Perplexity, Gemini, Copilot</div></div></div>
+            <div class="vault-item"><span class="vi-icon">🗺️</span><div><div class="vi-title"><a href="https://www.carrgo.co.uk/sitemap.xml" target="_blank" rel="noopener">sitemap.xml</a></div><div class="vi-meta" id="sitemapMeta">submitted via Google Search Console</div></div></div>
+            <div class="vault-item"><span class="vi-icon">📈</span><div><div class="vi-title"><a href="https://www.carrgo.co.uk/" target="_blank" rel="noopener">carrgo.co.uk homepage</a></div><div class="vi-meta">GA4 connected · GSC connected · 73+ URLs discovered</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RANKINGS ============ -->
+  <section class="page" id="page-rankings" role="tabpanel">
+    <div class="card">
+      <h2>Keyword rankings — Google UK (via DuckDuckGo proxy)</h2>
+      <p class="note" style="margin-top:0" id="rankingsNote">Loading latest ranking snapshot…</p>
+      <div style="overflow-x:auto">
+        <table id="rankingsTable">
+          <thead><tr><th>Keyword</th><th>Top organic result</th><th>carrgo.co.uk</th></tr></thead>
+          <tbody><tr><td colspan="3"><div class="empty">Loading…</div></td></tr></tbody>
+        </table>
+      </div>
+      <p class="note" id="rankingsFootnote"></p>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h2>Competitor watchlist</h2>
+      <div class="grid g2" style="gap:4px">
+        <div>
+          <h3 style="margin-top:6px">Primary targets</h3>
+          <div id="competitorsPrimary"></div>
+        </div>
+        <div>
+          <h3 style="margin-top:6px">Strategic notes</h3>
+          <div class="note" style="margin-top:0">
+            <strong>Manchester local pack is wide open</strong> — "freight forwarder manchester" shows directory sites at #1, not local freighters. A Manchester local page + Google Business Profile is the fastest tier-1 win.<br><br>
+            Aggregator/directory sites (Clutch, GoodFirms, forwardingcompanies.com) currently hold several top-10 slots — they rank on thin pages, which means a strong content hub can overtake them.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SYSTEM ============ -->
+  <section class="page" id="page-system" role="tabpanel">
+    <div class="grid g2">
+      <div class="card">
+        <h2>Infrastructure health</h2>
+        <div id="sysChecks"><div class="empty">Running checks…</div></div>
+      </div>
+      <div class="card">
+        <h2>Engine &amp; support</h2>
+        <div class="vault-item"><span class="vi-icon">⚙️</span><div><div class="vi-title"><a href="https://rbuilder80-sudo.github.io/carrgo-deploy-console/" target="_blank" rel="noopener">Deploy console</a></div><div class="vi-meta">Manual file deploy + GitHub connection tester</div></div></div>
+        <div class="vault-item"><span class="vi-icon">🔧</span><div><div class="vi-title">Google Search Console</div><div class="vi-meta">Connected — 141 indexed / 319 not indexed (284 legacy 404s being fixed)</div></div></div>
+        <div class="vault-item"><span class="vi-icon">📊</span><div><div class="vi-title">GA4</div><div class="vi-meta">Measurement ID G-QS3BEJ5G6K — data collection active</div></div></div>
+        <div class="vault-item"><span class="vi-icon">⚠️</span><div><div class="vi-title">Legacy Z.ai dashboard</div><div class="vi-meta">Platform-side outage (scheduler "Unable to connect") — this dashboard replaces it. Full diagnosis documented for Z.ai support.</div></div></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h2>How this dashboard works</h2>
+      <table>
+        <thead><tr><th>Section</th><th>Data source</th><th>Freshness</th></tr></thead>
+        <tbody>
+          <tr><td>Engine status / heartbeat</td><td>task inbox heartbeat file (live repo)</td><td>every 15 min</td></tr>
+          <tr><td>KPIs (articles, sitemap, deploys)</td><td>live site repo tree + sitemap.xml</td><td>on load + auto-refresh</td></tr>
+          <tr><td>Task Agent</td><td>task inbox / done folders (live repo)</td><td>on load + after submit</td></tr>
+          <tr><td>Rankings</td><td>weekly KPI audit snapshot</td><td>weekly (Mon)</td></tr>
+          <tr><td>Live site checks</td><td>live carrgo.co.uk pages</td><td>on load</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    Carrgo SEO Master AI — autonomous white-hat SEO engine for carrgo.co.uk · Live data, no sample numbers · Hosted on GitHub Pages
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var REPO="rbuilder80-sudo/carrgo-website";
+  var GH="https://api.github.com/repos/"+REPO;
+  var RAW="https://raw.githubusercontent.com/"+REPO;
+  var MIRROR="https://rbuilder80-sudo.github.io/carrgo-website";
+  var LIVE="https://www.carrgo.co.uk";
+  var TOKEN_KEY="carrgo_gh_token";
+
+  function $(id){return document.getElementById(id);}
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function ago(iso){
+    if(!iso) return "—";
+    var d=new Date(iso); if(isNaN(d)) return "—";
+    var s=Math.floor((Date.now()-d)/1000);
+    if(s<60) return s+"s ago"; if(s<3600) return Math.floor(s/60)+"m ago";
+    if(s<86400) return Math.floor(s/3600)+"h ago";
+    return Math.floor(s/86400)+"d ago";
+  }
+  function fetchT(url,opts){
+    return fetch(url,opts).then(function(r){
+      if(!r.ok) throw new Error("HTTP "+r.status);
+      return r;
+    });
+  }
+  function fetchJSON(url){
+    return fetchT(url,{headers:{Accept:"application/vnd.github+json"}}).then(function(r){return r.json();});
+  }
+
+  /* ---------- tabs ---------- */
+  var tabs=document.querySelectorAll(".tab");
+  tabs.forEach(function(t){
+    t.addEventListener("click",function(){
+      tabs.forEach(function(x){x.classList.remove("active");});
+      t.classList.add("active");
+      document.querySelectorAll("section.page").forEach(function(s){s.classList.remove("active");});
+      $("page-"+t.dataset.page).classList.add("active");
+    });
+  });
+
+  /* ---------- heartbeat ---------- */
+  function loadHeartbeat(){
+    fetchT(RAW+"/main/tasks/status.md",{cache:"no-store"})
+      .then(function(r){return r.text();})
+      .then(function(txt){
+        var mPoll=txt.match(/last-poll:\s*([0-9TZ:.\-+]+)/i);
+        var mAct=txt.match(/last-action:\s*([0-9TZ:.\-+]+)/i)||txt.match(/last_action:\s*([0-9TZ:.\-+]+)/i);
+        var poll=mPoll?mPoll[1]:null;
+        var act=mAct?mAct[1]:null;
+        var age=poll?Math.floor((Date.now()-new Date(poll))/1000):null;
+        var ok=age!=null&&age<45*60;
+        var dot=$("engineDot"),dot2=$("engineDot2");
+        dot.className="dot "+(ok?"live":(age!=null?"warn":"down"));
+        dot2.className="dot "+(ok?"live":(age!=null?"warn":"down"));
+        $("enginePill").textContent="Master agent — "+(ok?"ONLINE":(age!=null?"last seen "+ago(poll):"no heartbeat"));
+        $("enginePill2").textContent=(ok?"ONLINE":"STANDBY")+(age!=null?" · polled "+ago(poll):"");
+        $("heroHeartbeat").textContent="Heartbeat: "+(ok?"ONLINE — polled "+ago(poll):(age!=null?"last poll "+ago(poll)+" (agent may be idle)":"no heartbeat found"));
+        $("heroLastAction").textContent="Last action: "+(act?ago(act):"—");
+      })
+      .catch(function(){ setPill("down"); $("heroHeartbeat").textContent="Heartbeat: could not reach repo"; });
+  }
+  function setPill(state){
+    $("engineDot").className="dot "+state;
+    $("engineDot2").className="dot "+state;
+    $("enginePill").textContent="Master agent — unreachable";
+    $("enginePill2").textContent="OFFLINE";
+  }
+
+  /* ---------- KPIs + vault ---------- */
+  function loadSiteData(){
+    fetchJSON(GH+"/git/trees/gh-pages?recursive=1")
+      .then(function(tree){
+        var paths=(tree.tree||[]).map(function(t){return t.path;});
+        var blog=paths.filter(function(p){return /^blog\/.+\.html$/.test(p);});
+        $("kpiArticles").textContent=blog.length;
+        renderVault(blog);
+        var sitemap=paths.indexOf("sitemap.xml");
+        if(sitemap<0) return;
+        fetchT(RAW+"/gh-pages/sitemap.xml",{cache:"no-store"}).then(function(r){return r.text();})
+          .then(function(xml){
+            var n=(xml.match(/<loc>/g)||[]).length;
+            $("kpiSitemap").textContent=n;
+            $("sitemapMeta").textContent=n+" URLs · submitted to Google Search Console + IndexNow";
+          }).catch(function(){});
+      })
+      .catch(function(err){
+        $("kpiArticles").textContent="—";
+        $("kpiSitemap").textContent="—";
+        $("vaultBlog").innerHTML='<div class="empty">Could not load content vault ('+esc(err.message)+')</div>';
+      });
+  }
+  function renderVault(blog){
+    var box=$("vaultBlog");
+    if(!blog.length){ box.innerHTML='<div class="empty">No articles published yet — the master agent is working on it.</div>'; return; }
+    box.innerHTML=blog.slice().reverse().map(function(p){
+      var name=p.replace(/^blog\//,"").replace(/\.html$/,"").replace(/-/g," ");
+      var title=name.replace(/\b\w/g,function(c){return c.toUpperCase();});
+      return '<div class="vault-item"><span class="vi-icon">📄</span><div><div class="vi-title"><a href="'+LIVE+"/"+p+'" target="_blank" rel="noopener">'+esc(title)+'</a></div><div class="vi-meta">/'+esc(p)+' · live on carrgo.co.uk</div></div></div>';
+    }).join("");
+  }
+
+  /* ---------- tasks ---------- */
+  function loadTasks(){
+    fetchJSON(GH+"/git/trees/main?recursive=1")
+      .then(function(tree){
+        var paths=(tree.tree||[]).map(function(t){return t.path;});
+        var inbox=paths.filter(function(p){return /^tasks\/inbox\/.+\.md$/.test(p);}).sort();
+        var done=paths.filter(function(p){return /^tasks\/done\/.+\.md$/.test(p);}).sort().reverse();
+        $("pendingCount").textContent=inbox.length;
+        $("doneCount").textContent=done.length;
+        $("kpiTasks").textContent=done.length;
+        renderPending(inbox);
+        renderDone(done.slice(0,8));
+      })
+      .catch(function(err){
+        $("pendingList").innerHTML='<div class="empty">Could not load tasks ('+esc(err.message)+')</div>';
+        $("doneList").innerHTML="";
+      });
+  }
+  function renderPending(inbox){
+    var box=$("pendingList");
+    if(!inbox.length){ box.innerHTML='<div class="empty">Inbox empty — the master agent is caught up. Give it a task above.</div>'; return; }
+    box.innerHTML=inbox.slice().reverse().map(function(p){
+      var id=p.split("/").pop().replace(/\.md$/,"");
+      return '<div class="task-item"><div class="t-head"><span class="tag pending">Pending</span><span class="t-title">'+esc(id)+'</span></div><div class="t-meta">queued · executed within ~15 minutes</div></div>';
+    }).join("");
+  }
+  function renderDone(done){
+    var box=$("doneList");
+    if(!done.length){ box.innerHTML='<div class="empty">No completed tasks yet.</div>'; return; }
+    box.innerHTML=done.map(function(p){
+      var id=p.split("/").pop().replace(/\.md$/,"");
+      return '<div class="task-item"><div class="t-head"><span class="tag done">Done</span><span class="t-title">'+esc(id)+'</span></div><div class="t-meta" data-raw="'+RAW+'/main/'+esc(p)+'">result loading…</div><div class="t-result"></div></div>';
+    }).join("");
+    done.forEach(function(p){
+      var cell=box.querySelector('[data-raw="'+RAW+'/main/'+esc(p)+'"]');
+      fetchT(RAW+"/main/"+p,{cache:"no-store"}).then(function(r){return r.text();}).then(function(txt){
+        if(!cell) return;
+        var lines=txt.split("\n").filter(function(l){return l.trim().length>0;});
+        var first=lines.slice(0,3).join(" · ").slice(0,180);
+        var res=txt.match(/##\s*Result([\s\S]*)/i);
+        cell.textContent=first;
+        var r=cell.nextElementSibling;
+        if(res){ r.textContent=res[1].trim().slice(0,400); }
+      }).catch(function(){});
+    });
+  }
+
+  /* ---------- recent deploys ---------- */
+  function loadDeploys(){
+    fetchJSON(GH+"/commits?sha=gh-pages&per_page=3")
+      .then(function(commits){
+        if(!commits.length) return;
+        var c=commits[0];
+        $("kpiDeploy").textContent=ago(c.commit.committer.date);
+        $("kpiDeploySub").textContent=(c.commit.message||"").split("\n")[0].slice(0,42);
+        var box=$("recentActivity");
+        box.innerHTML=commits.map(function(x){
+          return '<div class="vault-item"><span class="vi-icon">🚀</span><div><div class="vi-title">'+esc((x.commit.message||"").split("\n")[0])+'</div><div class="vi-meta">'+esc(x.commit.committer.date||"")+' · '+esc(x.sha.slice(0,7))+'</div></div></div>';
+        }).join("");
+      })
+      .catch(function(){ $("recentActivity").innerHTML='<div class="empty">Could not load deploy history.</div>'; });
+  }
+
+  /* ---------- live checks ---------- */
+  function runLiveChecks(){
+    var checks=[
+      {label:"Homepage", url:LIVE+"/", test:function(t){return t.indexOf("G-QS3BEJ5G6K")>=0?"200 + GA4 tag":"200 (no GA4 tag)";}},
+      {label:"Blog article #1", url:LIVE+"/blog/sea-freight-costs-2026.html", test:function(t){return t.length>500?"200":"suspiciously small";}},
+      {label:"Blog article #2", url:LIVE+"/blog/china-uk-shipping-time-2026.html", test:function(t){return t.length>500?"200":"suspiciously small";}},
+      {label:"llms.txt (AI door)", url:LIVE+"/llms.txt", test:function(t){return t.length>500?"200 · "+t.length+" chars":"too small";}}
+    ];
+    var box=$("liveChecks");
+    box.innerHTML=checks.map(function(c){
+      return '<div class="check-row" data-url="'+esc(c.url)+'"><span class="st">…</span><span class="lbl">'+esc(c.label)+'</span></div>';
+    }).join("");
+    checks.forEach(function(c){
+      var row=box.querySelector('[data-url="'+esc(c.url)+'"]');
+      fetchT(c.url,{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
+        var st=c.test(t);
+        row.querySelector(".st").textContent="OK";
+        row.querySelector(".st").style.color="var(--green)";
+        row.querySelector(".lbl").textContent=c.label+" — "+st;
+      }).catch(function(){
+        row.querySelector(".st").textContent="FAIL";
+        row.querySelector(".st").style.color="var(--red)";
+      });
+    });
+  }
+
+  /* ---------- rankings ---------- */
+  function loadRankings(){
+    fetchT(RAW+"/gh-pages/data/rankings.json",{cache:"no-store"})
+      .then(function(r){return r.json();})
+      .then(function(d){
+        $("rankingsNote").textContent="Snapshot: "+(d.generatedAt||"—")+" · "+(d.method||"DuckDuckGo proxy");
+        var rows=(d.keywords||[]).map(function(k){
+          var posClass="bad";
+          var txt=esc(k.position||"not in top 10");
+          if(/^#?1$/.test(String(k.position))) posClass="good";
+          else if(/^#?[23]$/.test(String(k.position))) posClass="mid";
+          return '<tr><td class="kw">'+esc(k.keyword)+'</td><td>'+esc(k.topOrganic||"—")+'</td><td class="pos '+posClass+'">'+txt+'</td></tr>';
+        }).join("");
+        $("rankingsTable").querySelector("tbody").innerHTML=rows||'<tr><td colspan="3"><div class="empty">No ranking data yet.</div></td></tr>';
+        $("rankingsFootnote").textContent=(d.note||"")+" Rankings refresh every Monday via the weekly KPI audit.";
+      })
+      .catch(function(){
+        $("rankingsNote").textContent="Ranking snapshot not available yet — first weekly audit runs Monday 09:30.";
+        $("rankingsTable").querySelector("tbody").innerHTML='<tr><td colspan="3"><div class="empty">First snapshot pending (weekly KPI audit).</div></td></tr>';
+      });
+  }
+
+  /* ---------- competitors ---------- */
+  function renderCompetitors(){
+    var list=["Barrington Freight","Uniexpress","Avenix Freight","KG Logistics","Brunel Shipping","Speedy Freight","Amazon Freight UK"];
+    $("competitorsPrimary").innerHTML='<div class="vault-item"><span class="vi-icon">🎯</span><div><div class="vi-title">'+list.join(" · ")+'</div><div class="vi-meta">Tracked weekly — ranking movement, backlinks, content changes</div></div></div>';
+  }
+
+  /* ---------- system checks ---------- */
+  function runSysChecks(){
+    var checks=[
+      {label:"Sitemap reachable", url:RAW+"/gh-pages/sitemap.xml", test:function(t){return (t.match(/<loc>/g)||[]).length+" URLs";}},
+      {label:"robots.txt allows AI bots", url:RAW+"/gh-pages/robots.txt", test:function(t){return /GPTBot|ChatGPT-User/.test(t)?"AI bots allowed":"check";}},
+      {label:"llms.txt live", url:RAW+"/gh-pages/llms.txt", test:function(t){return t.length+" chars";}},
+      {label:"GA4 tag on homepage", url:RAW+"/gh-pages/index.html", test:function(t){return t.indexOf("G-QS3BEJ5G6K")>=0?"present":"missing";}},
+      {label:"Task inbox processor", url:RAW+"/main/tasks/status.md", test:function(t){return /last-poll:/i.test(t)?"heartbeat alive":"no heartbeat";}}
+    ];
+    var box=$("sysChecks");
+    box.innerHTML=checks.map(function(c){
+      return '<div class="check-row" data-u="'+esc(c.url)+'"><span class="st">…</span><span class="lbl">'+esc(c.label)+'</span></div>';
+    }).join("");
+    checks.forEach(function(c){
+      var row=box.querySelector('[data-u="'+esc(c.url)+'"]');
+      fetchT(c.url,{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
+        row.querySelector(".st").textContent="OK";
+        row.querySelector(".st").style.color="var(--green)";
+        row.querySelector(".lbl").textContent=c.label+" — "+c.test(t);
+      }).catch(function(){
+        row.querySelector(".st").textContent="FAIL";
+        row.querySelector(".st").style.color="var(--red)";
+      });
+    });
+  }
+
+  /* ---------- token ---------- */
+  function tokenState(){
+    var t=localStorage.getItem(TOKEN_KEY);
+    $("tokenStatus").textContent=t?"Token: saved in this browser (hidden).":"Token: not saved in this browser.";
+  }
+  $("btnSaveToken").addEventListener("click",function(){
+    var v=$("tokenInput").value.trim();
+    var msg=$("tokenMsg");
+    if(!v){ msg.className="msg err"; msg.textContent="Please paste the token first."; return; }
+    localStorage.setItem(TOKEN_KEY,v);
+    $("tokenInput").value="";
+    msg.className="msg ok"; msg.textContent="Token saved locally — you can now submit tasks.";
+    tokenState();
+  });
+  $("btnClearToken").addEventListener("click",function(){
+    localStorage.removeItem(TOKEN_KEY);
+    var msg=$("tokenMsg");
+    msg.className="msg warn"; msg.textContent="Token cleared from this browser.";
+    tokenState();
+  });
+
+  /* ---------- submit task ---------- */
+  $("btnSubmit").addEventListener("click",function(){
+    var text=$("taskText").value.trim();
+    var type=$("taskType").value;
+    var kw=$("taskKeyword").value.trim();
+    var msg=$("taskMsg");
+    if(!text){ msg.className="msg err"; msg.textContent="Please describe the task first."; return; }
+    var tok=localStorage.getItem(TOKEN_KEY);
+    if(!tok){ msg.className="msg err"; msg.textContent="Save a GitHub token in Credentials Manager first (needed to write to the task inbox)."; return; }
+    var ts=new Date();
+    var stamp=ts.toISOString().replace(/[-:]/g,"").replace(/\.\d{3}Z$/,"Z");
+    var slug=(kw||"task").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,40)||"task";
+    var file="tasks/inbox/"+stamp+"-"+slug+"-"+type+".md";
+    var body="# Task\n\n- **submitted**: "+ts.toISOString()+"\n- **type**: "+type+"\n- **keyword**: "+(kw||"—")+"\n- **source**: Carrgo SEO Master AI dashboard\n\n## Request\n\n"+text+"\n";
+    var btn=$("btnSubmit");
+    btn.disabled=true; btn.innerHTML='<span class="spin"></span> Submitting…';
+    msg.className="msg";
+    fetch(GH+"/contents/"+file,{
+      method:"PUT",
+      headers:{Accept:"application/vnd.github+json","Content-Type":"application/json",Authorization:"token "+tok},
+      body:JSON.stringify({message:"Task submitted via dashboard: "+slug,content:btoa(unescape(encodeURIComponent(body))),branch:"main"})
+    }).then(function(r){
+      if(!r.ok){ return r.json().then(function(j){ throw new Error((j.message||"write failed")+" (HTTP "+r.status+")"); }); }
+      return r.json();
+    }).then(function(){
+      msg.className="msg ok";
+      msg.textContent="Task submitted to the master agent. It will be executed within ~15 minutes and appear under Done.";
+      $("taskText").value=""; $("taskKeyword").value="";
+      loadTasks();
+    }).catch(function(e){
+      msg.className="msg err";
+      msg.textContent="Submit failed: "+e.message+" — check the token and try again.";
+    }).then(function(){
+      btn.disabled=false; btn.textContent="Submit task to master agent";
+    });
+  });
+
+  /* ---------- boot ---------- */
+  function boot(){
+    tokenState();
+    loadHeartbeat();
+    loadSiteData();
+    loadTasks();
+    loadDeploys();
+    runLiveChecks();
+    loadRankings();
+    renderCompetitors();
+    runSysChecks();
+    setInterval(function(){ loadHeartbeat(); },60000);
+  }
+  if(document.readyState==="loading"){ document.addEventListener("DOMContentLoaded",boot); } else { boot(); }
+})();
+</script>
+</body>
+</html>

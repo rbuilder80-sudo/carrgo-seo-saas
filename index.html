@@ -890,6 +890,14 @@
       renderDemo();
       if(tick%5===0){ renderBrainFeed(); loadTasks(); }
     },60000);
+    // Deep link: open a specific tab via ?tab=<page> or ?demo (e.g. client demo URL)
+    var q=location.search||"";
+    var m=q.match(/[?&]tab=([a-z]+)/i);
+    if(!m && q.toLowerCase().indexOf("demo")>=0){ m=["","demo"]; }
+    if(m){
+      var btn=document.querySelector('.tab[data-page="'+m[1].toLowerCase()+'"]');
+      if(btn){ btn.click(); }
+    }
   }
   if(document.readyState==="loading"){ document.addEventListener("DOMContentLoaded",boot); } else { boot(); }
 })();

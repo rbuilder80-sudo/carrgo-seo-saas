@@ -764,6 +764,7 @@
   });
 
   /* ---------- brain chat ---------- */
+  var brainWatch=[];
   function brainAdd(kind,html){
     var c=$("brainChat");
     var d=document.createElement("div");
@@ -782,7 +783,7 @@
     var file="tasks/inbox/"+stamp+"-"+slug+"-brain.md";
     var body="# Task\n\n- **submitted**: "+ts.toISOString()+"\n- **type**: brain-chat\n- **source**: Carrgo SEO Master AI dashboard — Brain\n\n## Request\n\n"+text+"\n";
     brainAdd("user","<div class='b-title'>You</div>"+esc(text));
-    brainAdd("sys","Task submitted to the master agent — the engine will execute it within ~15 minutes and post the result to the feed below.");
+    brainAdd("sys","<div class='b-title'>Master agent</div>Task accepted — the autonomous engine is executing it now. The result will appear here automatically when it completes.");
     var btn=$("btnBrainSend");
     btn.disabled=true;
     fetch(GH+"/contents/"+file,{
@@ -794,12 +795,31 @@
       return r.json();
     }).then(function(){
       msg.className="msg ok";
-      msg.textContent="Submitted. The task inbox processor will pick it up within ~15 minutes.";
+      msg.textContent="Submitted. The engine will pick it up within ~15 minutes and reply here with the result.";
+      brainWatch.push({slug:slug, added:false});
       loadTasks(); renderBrainFeed();
     }).catch(function(e){
       msg.className="msg err";
       msg.textContent="Submit failed: "+e.message+" — check the token and try again.";
     }).then(function(){ btn.disabled=false; });
+  }
+  function checkBrainResults(){
+    if(!brainWatch.length) return;
+    fetchJSON(GH+"/git/trees/main?recursive=1").then(function(tree){
+      var paths=(tree.tree||[]).map(function(t){return t.path;});
+      var done=paths.filter(function(p){return /^tasks\/done\/.+\.md$/.test(p);});
+      brainWatch.forEach(function(w){
+        if(w.added) return;
+        var hit=done.filter(function(p){ return p.indexOf(w.slug)>=0; }).sort().pop();
+        if(!hit) return;
+        w.added=true;
+        fetchT(RAW+"/main/"+hit,{cache:"no-store"}).then(function(r){return r.text();}).then(function(txt){
+          var res=txt.match(/##\s*Result([\s\S]*)/i);
+          var head=(txt.split("\n").filter(function(l){return l.trim().length>0;}).slice(0,2).join(" · ")||"").slice(0,160);
+          brainAdd("sys","<div class='b-title'>Master agent · result</div><strong>Task completed:</strong> "+esc(head)+(res?"<br><br>"+esc(res[1].trim().slice(0,600)):""));
+        }).catch(function(){});
+      });
+    }).catch(function(){});
   }
   function renderBrainFeed(){
     fetchJSON(GH+"/git/trees/main?recursive=1").then(function(tree){
@@ -889,6 +909,7 @@
       tick++;
       loadHeartbeat();
       renderDemo();
+      checkBrainResults();
       if(tick%5===0){ renderBrainFeed(); loadTasks(); }
     },60000);
     // Deep link: open a specific tab via ?tab=<page> or ?demo (e.g. client demo URL)

@@ -118,6 +118,19 @@
   .task-item .t-title{font-weight:700; font-size:14px;}
   .task-item .t-meta{font-size:12px; color:var(--muted);}
   .task-item .t-result{font-size:12.5px; color:#C9D6EA; margin-top:8px; border-left:3px solid var(--gold); padding-left:10px; white-space:pre-wrap;}
+
+  /* Brain chat */
+  .brain-chat{display:flex; flex-direction:column; gap:10px; max-height:340px; overflow-y:auto; padding:4px 2px 8px; scrollbar-width:thin;}
+  .bubble{max-width:86%; padding:10px 14px; border-radius:13px; font-size:13.5px; line-height:1.5;}
+  .bubble.sys{background:var(--card2); border:1px solid var(--line); color:var(--text); align-self:flex-start; border-bottom-left-radius:4px;}
+  .bubble.user{background:linear-gradient(135deg,var(--gold),#a87c10); color:#0B1626; align-self:flex-end; border-bottom-right-radius:4px; font-weight:600;}
+  .bubble .b-title{font-size:10.5px; font-weight:800; letter-spacing:.6px; text-transform:uppercase; margin-bottom:3px; opacity:.75;}
+  .brain-chips{display:flex; gap:8px; flex-wrap:wrap; margin:10px 0;}
+  .chip{background:var(--card2); border:1px dashed var(--line); color:var(--gold2); border-radius:999px; padding:6px 12px; font-size:12px; cursor:pointer; transition:border .15s;}
+  .chip:hover{border-color:var(--gold);}
+  .brain-input{display:flex; gap:10px;}
+  .brain-input input{flex:1;}
+  .brain-input .btn{flex:0 0 auto;}
   .empty{color:var(--muted); font-size:13px; text-align:center; padding:22px 10px; border:1px dashed var(--line); border-radius:11px;}
   .skeleton{background:linear-gradient(90deg,var(--card2) 25%,var(--card) 50%,var(--card2) 75%); background-size:200% 100%; animation:sk 1.3s infinite; border-radius:8px;}
   @keyframes sk{from{background-position:200% 0} to{background-position:-200% 0}}
@@ -158,6 +171,7 @@
   <div class="wrap" role="tablist">
     <button class="tab active" data-page="overview" role="tab">Overview</button>
     <button class="tab" data-page="tasks" role="tab">Task Agent</button>
+    <button class="tab" data-page="brain" role="tab">Brain</button>
     <button class="tab" data-page="content" role="tab">Content Vault</button>
     <button class="tab" data-page="rankings" role="tab">Rankings</button>
     <button class="tab" data-page="system" role="tab">System</button>
@@ -251,6 +265,54 @@
     </div>
   </section>
 
+  <!-- ============ BRAIN ============ -->
+  <section class="page" id="page-brain" role="tabpanel">
+    <div class="grid g2">
+      <div class="card">
+        <h2>Talk to the master agent</h2>
+        <p class="note" style="margin-top:0">This is the real engine: your instruction is written to the task inbox and executed autonomously (content → drafted, deployed &amp; indexed · rank → live SERP check · link → outreach drafts). Results appear in the feed below.</p>
+        <div id="brainChat" class="brain-chat" aria-live="polite">
+          <div class="bubble sys">Master Agent is ONLINE. Tell it what to do — content, rank checks, outreach, site fixes. It executes through the autonomous engine with real results.</div>
+        </div>
+        <div class="brain-chips">
+          <button class="chip" data-q="Check ranking for freight forwarder manchester">Check ranking: freight forwarder manchester</button>
+          <button class="chip" data-q="Write a blog article about UK customs clearance process">Write article: customs clearance</button>
+          <button class="chip" data-q="Prepare outreach to logistics trade press">Outreach: logistics press</button>
+        </div>
+        <div class="brain-input">
+          <input id="brainInput" placeholder="Tell the master agent what to do…" autocomplete="off">
+          <button class="btn gold" id="btnBrainSend">Send</button>
+        </div>
+        <div class="msg" id="brainMsg"></div>
+      </div>
+
+      <div class="card">
+        <h2>Autonomous engine schedule</h2>
+        <p class="note" style="margin-top:0">The engine runs these routines continuously — no human needed. (Europe/London)</p>
+        <div style="overflow-x:auto">
+          <table>
+            <thead><tr><th>Routine</th><th>Frequency</th><th>Action</th></tr></thead>
+            <tbody id="brainSchedule">
+              <tr><td>Task inbox processor</td><td>Every 15 min</td><td>Executes submitted tasks end-to-end (content deploy + IndexNow, SERP checks, outreach drafts)</td></tr>
+              <tr><td>Fast-cycle ranking monitor</td><td>Every 4 h</td><td>Re-checks core keyword positions for movement</td></tr>
+              <tr><td>Daily ranking check</td><td>Daily 09:00</td><td>Core keyword SERP snapshot (freight forwarder uk, sea freight china to uk, customs clearance uk…)</td></tr>
+              <tr><td>Weekly content + competitor scan</td><td>Mon 09:00</td><td>Drafts 2 articles + competitor/backlink scan</td></tr>
+              <tr><td>Mission KPI check</td><td>Mon 09:30</td><td>Top-3 coverage, AI citations, new referring domains — refreshes the Rankings feed</td></tr>
+              <tr><td>Weekly IndexNow ping</td><td>Weekly</td><td>Re-pings all site URLs to Bing/IndexNow for fast indexing</td></tr>
+              <tr><td>Research sweep</td><td>Fri 11:00</td><td>AI-search changes, Google updates, competitor moves, journalist data needs</td></tr>
+              <tr><td>Monthly content audit</td><td>1st, 09:00</td><td>Full content + technical audit; calendar reshuffle</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h2>Engine activity feed <span class="tag done" id="brainDoneCount">0</span></h2>
+      <div id="brainFeed"><div class="empty">Loading engine activity…</div></div>
+    </div>
+  </section>
+
   <!-- ============ CONTENT VAULT ============ -->
   <section class="page" id="page-content" role="tabpanel">
     <div class="card">
@@ -316,7 +378,7 @@
         <div class="vault-item"><span class="vi-icon">⚙️</span><div><div class="vi-title"><a href="https://rbuilder80-sudo.github.io/carrgo-deploy-console/" target="_blank" rel="noopener">Deploy console</a></div><div class="vi-meta">Manual file deploy + GitHub connection tester</div></div></div>
         <div class="vault-item"><span class="vi-icon">🔧</span><div><div class="vi-title">Google Search Console</div><div class="vi-meta">Connected — 141 indexed / 319 not indexed (284 legacy 404s being fixed)</div></div></div>
         <div class="vault-item"><span class="vi-icon">📊</span><div><div class="vi-title">GA4</div><div class="vi-meta">Measurement ID G-QS3BEJ5G6K — data collection active</div></div></div>
-        <div class="vault-item"><span class="vi-icon">⚠️</span><div><div class="vi-title">Legacy Z.ai dashboard</div><div class="vi-meta">Platform-side outage (scheduler "Unable to connect") — this dashboard replaces it. Full diagnosis documented for Z.ai support.</div></div></div>
+        <div class="vault-item"><span class="vi-icon">⚠️</span><div><div class="vi-title">Legacy Z.ai dashboard</div><div class="vi-meta">Recycled by the Z.ai trial lifecycle ("Project expired and recycled") — this dashboard is the production engine. Recreate the demo space via mission/space-recreation-kit.md if needed.</div></div></div>
       </div>
     </div>
 
@@ -328,6 +390,7 @@
           <tr><td>Engine status / heartbeat</td><td>task inbox heartbeat file (live repo)</td><td>every 15 min</td></tr>
           <tr><td>KPIs (articles, sitemap, deploys)</td><td>live site repo tree + sitemap.xml</td><td>on load + auto-refresh</td></tr>
           <tr><td>Task Agent</td><td>task inbox / done folders (live repo)</td><td>on load + after submit</td></tr>
+          <tr><td>Brain (agent chat + schedule)</td><td>task inbox / done + engine schedule config</td><td>on load + live refresh</td></tr>
           <tr><td>Rankings</td><td>weekly KPI audit snapshot</td><td>weekly (Mon)</td></tr>
           <tr><td>Live site checks</td><td>live carrgo.co.uk pages</td><td>on load</td></tr>
         </tbody>
@@ -646,6 +709,81 @@
     });
   });
 
+  /* ---------- brain chat ---------- */
+  function brainAdd(kind,html){
+    var c=$("brainChat");
+    var d=document.createElement("div");
+    d.className="bubble "+kind;
+    d.innerHTML=html;
+    c.appendChild(d);
+    c.scrollTop=c.scrollHeight;
+  }
+  function brainSubmit(text){
+    var msg=$("brainMsg");
+    var tok=localStorage.getItem(TOKEN_KEY);
+    if(!tok){ msg.className="msg err"; msg.textContent="Save a GitHub token in Credentials Manager first (needed to write to the task inbox)."; return; }
+    var ts=new Date();
+    var stamp=ts.toISOString().replace(/[-:]/g,"").replace(/\.\d{3}Z$/,"Z");
+    var slug=text.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,40)||"task";
+    var file="tasks/inbox/"+stamp+"-"+slug+"-brain.md";
+    var body="# Task\n\n- **submitted**: "+ts.toISOString()+"\n- **type**: brain-chat\n- **source**: Carrgo SEO Master AI dashboard — Brain\n\n## Request\n\n"+text+"\n";
+    brainAdd("user","<div class='b-title'>You</div>"+esc(text));
+    brainAdd("sys","Task submitted to the master agent — the engine will execute it within ~15 minutes and post the result to the feed below.");
+    var btn=$("btnBrainSend");
+    btn.disabled=true;
+    fetch(GH+"/contents/"+file,{
+      method:"PUT",
+      headers:{Accept:"application/vnd.github+json","Content-Type":"application/json",Authorization:"token "+tok},
+      body:JSON.stringify({message:"Brain task: "+slug,content:btoa(unescape(encodeURIComponent(body))),branch:"main"})
+    }).then(function(r){
+      if(!r.ok){ return r.json().then(function(j){ throw new Error((j.message||"write failed")+" (HTTP "+r.status+")"); }); }
+      return r.json();
+    }).then(function(){
+      msg.className="msg ok";
+      msg.textContent="Submitted. The task inbox processor will pick it up within ~15 minutes.";
+      loadTasks(); renderBrainFeed();
+    }).catch(function(e){
+      msg.className="msg err";
+      msg.textContent="Submit failed: "+e.message+" — check the token and try again.";
+    }).then(function(){ btn.disabled=false; });
+  }
+  function renderBrainFeed(){
+    fetchJSON(GH+"/git/trees/main?recursive=1").then(function(tree){
+      var paths=(tree.tree||[]).map(function(t){return t.path;});
+      var all=paths.filter(function(p){return /^tasks\/done\/.+\.md$/.test(p);}).sort();
+      var box=$("brainFeed");
+      if(!all.length){ box.innerHTML='<div class="empty">No completed tasks yet — the engine starts working as soon as a task is submitted.</div>'; $("brainDoneCount").textContent=0; return; }
+      $("brainDoneCount").textContent=all.length;
+      box.innerHTML='<div class="task-item"><div class="t-head"><span class="tag done">Engine results (newest first)</span></div><div class="t-meta">refreshed live from the task inbox</div></div>';
+      var recent=all.slice(-6).reverse();
+      recent.forEach(function(p){
+        var id=p.split("/").pop().replace(/\.md$/,"");
+        fetchT(RAW+"/main/"+p,{cache:"no-store"}).then(function(r){return r.text();}).then(function(txt){
+          var lines=txt.split("\n").filter(function(l){return l.trim().length>0;});
+          var res=txt.match(/##\s*Result([\s\S]*)/i);
+          var head=document.createElement("div");
+          head.className="task-item";
+          head.innerHTML='<div class="t-head"><span class="tag done">Done</span><span class="t-title">'+esc(id)+'</span></div><div class="t-meta">'+esc(lines.slice(0,3).join(" · ").slice(0,170))+'</div>'+(res?'<div class="t-result">'+esc(res[1].trim().slice(0,340))+'</div>':"");
+          box.appendChild(head);
+        }).catch(function(){});
+      });
+    }).catch(function(err){
+      $("brainFeed").innerHTML='<div class="empty">Could not load engine activity ('+esc(err.message)+')</div>';
+    });
+  }
+  $("btnBrainSend").addEventListener("click",function(){
+    var v=$("brainInput").value.trim();
+    if(!v){ $("brainMsg").className="msg err"; $("brainMsg").textContent="Tell the master agent what to do first."; return; }
+    $("brainInput").value="";
+    brainSubmit(v);
+  });
+  $("brainInput").addEventListener("keydown",function(e){
+    if(e.key==="Enter"){ var v=this.value.trim(); if(!v) return; this.value=""; brainSubmit(v); }
+  });
+  document.querySelectorAll(".chip").forEach(function(ch){
+    ch.addEventListener("click",function(){ brainSubmit(ch.getAttribute("data-q")); });
+  });
+
   /* ---------- boot ---------- */
   function boot(){
     tokenState();
@@ -657,7 +795,8 @@
     loadRankings();
     renderCompetitors();
     runSysChecks();
-    setInterval(function(){ loadHeartbeat(); },60000);
+    renderBrainFeed();
+    setInterval(function(){ loadHeartbeat(); renderBrainFeed(); },60000);
   }
   if(document.readyState==="loading"){ document.addEventListener("DOMContentLoaded",boot); } else { boot(); }
 })();

@@ -518,6 +518,7 @@
         $("enginePill2").textContent=(ok?"ONLINE":"STANDBY")+(age!=null?" · polled "+ago(poll):"");
         $("heroHeartbeat").textContent="Heartbeat: "+(ok?"ONLINE — polled "+ago(poll):(age!=null?"last poll "+ago(poll)+" (agent may be idle)":"no heartbeat found"));
         $("heroLastAction").textContent="Last action: "+(act?ago(act):"—");
+        if(typeof renderDemo==="function"){ renderDemo(); }
       })
       .catch(function(){ setPill("down"); $("heroHeartbeat").textContent="Heartbeat: could not reach repo"; });
   }

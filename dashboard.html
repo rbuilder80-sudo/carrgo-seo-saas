@@ -18,14 +18,14 @@ const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o,null,2))));
 async function readJson(path){try{const f=await gh(path);return{data:dec(f.content),sha:f.sha}}catch(e){return{data:null,sha:null,error:e.message}}}
 async function load(){const st=document.getElementById('status');
  if(!tok()){st.textContent='Paste token and Connect.';return}
- try{const[eng,bridge,t]=await Promise.all([readJson('data/engine-heartbeat.json'),readJson('data/bridge/heartbeat.json'),readJson('data/tasks.json')]);
+ try{const[eng,bridge,t]=await Promise.all([readJson('data/engine-heartbeat.json'),readJson('data/bridge/heartbeat.json'),readJson('data/saas-jobs.json')]);
   tasks=Array.isArray(t.data)?t.data:[];tasksSha=t.sha;
   const approved=tasks.filter(x=>x.exactApproval===true&&x.status==='approved');
   document.getElementById('auth').innerHTML='<span class="ok">Connected securely.</span>';
   st.textContent=JSON.stringify({engineHeartbeat:eng.data,browserHeartbeat:bridge.data||'not paired yet',queueTotal:tasks.length,approvedQueue:approved.length,completed:tasks.filter(x=>x.status==='completed').length},null,2);
   document.getElementById('jobs').innerHTML=tasks.length?tasks.map(j=>`<p><b>${j.id}</b> ${j.type} — ${j.status} ${j.exactApproval?'✅ exact-approved':''} ${j.status!=='approved'&&j.status!=='completed'?`<button onclick="approve('${j.id}')">Approve exactly</button>`:''}</p>`).join(''):'<p>No jobs yet.</p>';
  }catch(e){st.innerHTML='';st.textContent='Error: '+e.message+' — check token is repo-only Contents read/write.'}}
-async function writeTasks(msg){await gh('data/tasks.json',{method:'PUT',body:JSON.stringify({message:msg,content:enc(tasks),sha:tasksSha||undefined})});load()}
+async function writeTasks(msg){await gh('data/saas-jobs.json',{method:'PUT',body:JSON.stringify({message:msg,content:enc(tasks),sha:tasksSha||undefined})});load()}
 async function createJob(){tasks.push({id:'job-'+Date.now(),type:'gsc-read',status:'pending-approval',exactApproval:false,createdAt:new Date().toISOString(),payload:{property:'https://www.carrgo.co.uk/'}});await writeTasks('Dashboard: create GSC read job (pending exact approval)')}
 async function approve(id){const j=tasks.find(x=>x.id===id);if(!j)return;j.exactApproval=true;j.status='approved';j.approvedAt=new Date().toISOString();await writeTasks('Dashboard: exact-approve '+id)}
 load();setInterval(()=>{if(tok())load()},30000);

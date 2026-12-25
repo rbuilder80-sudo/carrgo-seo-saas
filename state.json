@@ -1,6 +1,6 @@
 {
-  "builtAt": "Fri, 25 Dec 2026 15:15:47 UTC",
-  "syncedAt": "2026-12-25T15:15:47.241Z",
+  "builtAt": "Fri, 25 Dec 2026 15:34:45 UTC",
+  "syncedAt": "2026-12-25T15:34:45.503Z",
   "ledgerHash": "1663a4d27228270ab62d5590b5f60140074e759fa5b8d3333621e46338728f44",
   "tasks": 74,
   "tabac": 41,
@@ -218,6 +218,36 @@
       "position": 32.9,
       "period": "28 days, read 24 Dec 2026"
     }
+  },
+  "paperclip": {
+    "upstream": {
+      "live": true,
+      "mode": "authenticated",
+      "exposure": "private",
+      "backup": "ok"
+    },
+    "safe": {
+      "live": true
+    },
+    "hermes": {
+      "live": true
+    },
+    "companies": {
+      "tabac": {
+        "issues": 41,
+        "todo": 33,
+        "done": 6,
+        "blocked": 2
+      },
+      "carrgo": {
+        "issues": 33,
+        "todo": 28,
+        "done": 3,
+        "blocked": 2
+      }
+    },
+    "loaded": "rankings, tasks, targets to 28 Feb 2027, rules — both companies",
+    "checkedAt": "2026-12-25T15:34:45.503Z"
   },
   "sync": {
     "read": "page polls state.json every 60s (reachable from phone)",

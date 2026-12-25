@@ -1,6 +1,6 @@
 {
-  "builtAt": "Fri, 25 Dec 2026 15:12:11 UTC",
-  "syncedAt": "2026-12-25T15:12:11.196Z",
+  "builtAt": "Fri, 25 Dec 2026 15:15:47 UTC",
+  "syncedAt": "2026-12-25T15:15:47.241Z",
   "ledgerHash": "1663a4d27228270ab62d5590b5f60140074e759fa5b8d3333621e46338728f44",
   "tasks": 74,
   "tabac": 41,
@@ -221,6 +221,6 @@
   },
   "sync": {
     "read": "page polls state.json every 60s (reachable from phone)",
-    "write": "in-page queue -> local broker when reachable, else Send/Copy/Export to Chippy; applied IDs return via this feed"
+    "write": "auto: signed decision -> relay -> Chippy mailbox -> watcher applies; applied IDs return via this feed. No manual copy."
   }
 }

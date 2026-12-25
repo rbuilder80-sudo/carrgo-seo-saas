@@ -60,10 +60,13 @@ input,select{background:#081a33;border:1px solid #c9a22788;color:#fff}
  .task-decisions .dec.approve{flex:1 1 100%;font-size:18px;padding:14px}
  .task-decisions .dec{flex:1 1 30%}
  input,select{max-width:100%}
+ .grid{grid-template-columns:1fr}
+ .bar-row{grid-template-columns:105px 1fr 52px;gap:7px}
+ #rankings table{font-size:14px}
 }
 </style></head><body>
 <header><h1>🎛️ SEO Control — Carrgo + Tabac Luxe</h1>
-<p>One system. Plain English. Updated 25 Dec 2026 · <span class="build-stamp">Build 202612251604 · Approve button on every job</span>. Nothing publishes without your exact approval. £0 extra per month.</p></header>
+<p>One system. Plain English. Updated 25 Dec 2026 · <span class="build-stamp">Build 202612251609 · Approve button on every job</span>. Nothing publishes without your exact approval. £0 extra per month.</p></header>
 <div class="layout"><nav id="nav">
 <button data-p="overview" class="active">🏠 Overview</button><button data-p="bots">🤖 Bots (team)</button>
 <button data-p="tasks">📋 Tasks (74)</button><button data-p="rankings">📈 Rankings</button>
@@ -97,9 +100,9 @@ input,select{background:#081a33;border:1px solid #c9a22788;color:#fff}
 <div class="bar-row"><span>Carrgo clicks</span><div class="bar"><i style="width:82%"></i></div><b>164</b><small>target 200</small></div><div class="bar-row"><span>Carrgo shown</span><div class="bar"><i style="width:96%"></i></div><b>38,370</b><small>target 40,000</small></div>
 <p class="meta">Tabac nearly there. Carrgo clicks and click-rate are behind — fixing position matters more than more pages.</p></div>
 <div class="card"><h3>⚙️ System status</h3><p>🟢 One job list (74 jobs: 61 approved, 9 done &amp; checked, 4 blocked), 14 bots. Split GitHub tokens tested, old token deleted.<br>
-🟢 Paperclip (upstream) LIVE — manager layer working, private/login-only, telemetry off. Both companies loaded: Tabac Luxe 41 jobs, Carrgo 33 jobs, with rankings, targets to 28 Feb 2027 and rules. Chippy + 14 bot roles in each company.<br>🟢 Paperclip-Safe backup also live (rollback). 🟢 Hermes local brain working (one job at a time).<br>
+🔴 Paperclip (upstream) not responding at last check — Chippy to restart it. Ledger and this dashboard still work.<br>🔴 Hermes brain not responding at last check — Chippy to restart it.<br>
 🟢 Approvals: tap Approve on any job — it is sent to Chippy automatically, no copying.<br>
-🟢 Cost: £0 extra. Free software only. <small>Checked 25 Dec 2026 16:04 UTC.</small></p></div>
+🟢 Cost: £0 extra. Free software only. <small>Checked 25 Dec 2026 16:09 UTC.</small></p></div>
 </section>
 
 <section class="page" id="bots"><h2>🤖 The team — who does what</h2>
@@ -368,8 +371,13 @@ input,select{background:#081a33;border:1px solid #c9a22788;color:#fff}
 <td>✅ Approved — in progress</td><td>—</td></tr></table></div></section>
 
 <section class="page" id="rankings"><h2>📈 Rankings — real Google numbers</h2>
-<div class="grid"><div class="card"><h3>Tabac Luxe by country (clicks / shown)</h3><table><tr><th>Country</th><th>Clicks</th><th>Shown</th></tr><tr data-country="Luxembourg"><td>Luxembourg</td><td>134</td><td>2,991</td></tr><tr data-country="Belgium"><td>Belgium</td><td>76</td><td>3,002</td></tr><tr data-country="Germany"><td>Germany</td><td>43</td><td>1,015</td></tr><tr data-country="France"><td>France</td><td>30</td><td>3,013</td></tr><tr data-country="Netherlands"><td>Netherlands</td><td>10</td><td>502</td></tr><tr data-country="United Kingdom"><td>United Kingdom</td><td>4</td><td>248</td></tr></table></div>
-<div class="card"><h3>Carrgo by country (clicks / shown)</h3><table><tr><th>Country</th><th>Clicks</th><th>Shown</th></tr><tr data-country="United Kingdom"><td>United Kingdom</td><td>108</td><td>23,917</td></tr><tr data-country="United States"><td>United States</td><td>15</td><td>4,085</td></tr><tr data-country="Ireland"><td>Ireland</td><td>6</td><td>1,055</td></tr><tr data-country="Germany"><td>Germany</td><td>3</td><td>1,010</td></tr><tr data-country="France"><td>France</td><td>2</td><td>1,021</td></tr><tr data-country="Netherlands"><td>Netherlands</td><td>1</td><td>505</td></tr></table></div></div>
+<p class="meta">Both businesses are shown below. The Business / Country selectors at the top filter this tab too — choose “Both businesses” and “All countries” to see everything.</p>
+<div class="grid">
+<div class="card" data-ranking-brand="carrgo"><h3>🟡 Carrgo — Google clicks</h3><p class="big">164</p><p>38,370 times shown · 0.4% clicked · average position 32.9<br><small>28 days, read 24 Dec 2026. Top country: United Kingdom 108 clicks / 23,917 shown.</small></p></div>
+<div class="card" data-ranking-brand="tabac-luxe"><h3>🟢 Tabac Luxe — Google clicks</h3><p class="big">334</p><p>11,972 times shown · 2.8% clicked · average position 11<br><small>28 days, read 24 Dec 2026. Top country: Luxembourg 134 clicks / 2,991 shown.</small></p></div>
+</div>
+<div class="grid"><div class="card" data-ranking-brand="carrgo"><h3>Carrgo by country (clicks / shown)</h3><table><tr><th>Country</th><th>Clicks</th><th>Shown</th></tr><tr data-country="United Kingdom"><td>United Kingdom</td><td>108</td><td>23,917</td></tr><tr data-country="United States"><td>United States</td><td>15</td><td>4,085</td></tr><tr data-country="Ireland"><td>Ireland</td><td>6</td><td>1,055</td></tr><tr data-country="Germany"><td>Germany</td><td>3</td><td>1,010</td></tr><tr data-country="France"><td>France</td><td>2</td><td>1,021</td></tr><tr data-country="Netherlands"><td>Netherlands</td><td>1</td><td>505</td></tr></table><p class="meta country-empty" style="display:none">No Carrgo row for the selected country in this read — choose “All countries” at the top to see Carrgo again. Carrgo total: 164 clicks / 38,370 shown.</p></div>
+<div class="card" data-ranking-brand="tabac-luxe"><h3>Tabac Luxe by country (clicks / shown)</h3><table><tr><th>Country</th><th>Clicks</th><th>Shown</th></tr><tr data-country="Luxembourg"><td>Luxembourg</td><td>134</td><td>2,991</td></tr><tr data-country="Belgium"><td>Belgium</td><td>76</td><td>3,002</td></tr><tr data-country="Germany"><td>Germany</td><td>43</td><td>1,015</td></tr><tr data-country="France"><td>France</td><td>30</td><td>3,013</td></tr><tr data-country="Netherlands"><td>Netherlands</td><td>10</td><td>502</td></tr><tr data-country="United Kingdom"><td>United Kingdom</td><td>4</td><td>248</td></tr></table><p class="meta country-empty" style="display:none">No Tabac Luxe row for the selected country in this read — choose “All countries” at the top to see Tabac Luxe again. Tabac Luxe total: 334 clicks / 11,972 shown.</p></div></div>
 <div class="card"><h3>Honest ranking picture</h3><ul>
 <li>Tracked Tabac keywords at #1: <b>0 of 20</b> in spot checks (25 Dec). No #1 claimed.</li>
 <li>Tabac average position 11 and improving (was 11.9 on 21 Dec). Clicks 274 → 334.</li>
@@ -475,7 +483,7 @@ input,select{background:#081a33;border:1px solid #c9a22788;color:#fff}
 <li>28 Feb 2027: final bot-team judgement — results decide, not activity.</li></ul></div>
 <div class="card"><h3>Money &amp; safety</h3><p>£0 extra per month. No paid tools. Tokens split per business, expire 24 Jan 2027. No secrets in this page.</p></div>
 </section>
-<p class="meta">Built 25 Dec 2026 16:04 UTC from the single job list. Old dashboards replaced; data kept.</p>
+<p class="meta">Built 25 Dec 2026 16:09 UTC from the single job list. Old dashboards replaced; data kept.</p>
 <div class="modal-back" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
 <div class="modal"><h3 id="confirmTitle">Confirm your decision</h3>
 <p id="confirmText"></p>
@@ -498,6 +506,11 @@ function applySelectors(){
  const fb=document.getElementById('fb'); if(fb){fb.value=b; filterTasks();}
  document.querySelectorAll('#approvals tr').forEach(r=>{if(!b||r.textContent.includes(b==='tabac-luxe'?'Tabac Luxe':'Carrgo')||r.querySelector('th'))r.style.display='';else r.style.display='none';});
  document.querySelectorAll('tr[data-country]').forEach(r=>{r.style.display=(!c||r.dataset.country===c)?'':'none';});
+ document.querySelectorAll('#rankings [data-ranking-brand]').forEach(card=>{
+  card.style.display=(!b||card.dataset.rankingBrand===b)?'':'none';
+  const rows=[...card.querySelectorAll('tr[data-country]')];
+  const note=card.querySelector('.country-empty');
+  if(note&&rows.length)note.style.display=rows.some(r=>r.style.display!=='none')?'none':'block';});
  const bn=b?(b==='tabac-luxe'?'Tabac Luxe':'Carrgo'):'both businesses';
  const pn={'28d':'28 days','checkpoint':'to 31 Dec checkpoint','feb':'to 28 Feb 2027 target'}[p];
  document.getElementById('selNote').textContent='Showing '+bn+' · '+pn+' · '+(c||'all countries')+(p!=='28d'?' (targets shown in Rankings)':'');

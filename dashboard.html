@@ -1,20 +1,444 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SEO Control — Carrgo + Tabac Luxe</title><style>
-body{font-family:system-ui,Arial,sans-serif;margin:0;background:#f6f7f9;color:#111}main{max-width:960px;margin:auto;padding:20px}
-.card{background:#fff;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 1px 6px #0001}.big{font-size:34px;font-weight:700;margin:6px 0}
-.next{background:#111;color:#fff}.next h2{color:#fff}small{color:#555}.next small{color:#ccc}li{margin:8px 0}
-</style></head><body><main>
-<h1>SEO Control</h1><p>One place for Carrgo and Tabac Luxe. Plain English. Nothing publishes without your exact approval.</p>
-<section class="card next"><h2>👉 Your one next action</h2><p class="big" style="font-size:22px">Approve or reject: OPEN 25Dec Substack BLOCKED sign-in + Tabac opening-hours defect uncorrected on Substack (hours must not be claimed pre-opening; site opening targeted Feb 2027, in-store only)</p>
-<small>user sign-in to Substack in browser (takeover/secure, no password in chat), then exact approval to remove/correct the hours claim; flag != publish</small></section>
-<section class="card"><h2>🟡 Overall health</h2><p>🟢 All job lists match. No dashboard disagrees with another.</p><p>Jobs total: 74. Urgent (P0): 4. Blocked: 4. Waiting for your approval: 24. Open warnings: 20.</p></section>
-<section class="card"><h2>🟢 Tabac Luxe</h2><p class="big">334 clicks</p><p>11,972 times shown on Google · 2.8% clicked · average position 11<br><small>28 days, read 24 Dec 2026. Real Google Search Console numbers, not guesses.</small></p>
- <p>Pages checked: 644/644 working. Jobs on list: 41. Blocked: 2.</p></section>
-<section class="card"><h2>🟢 Carrgo</h2><p class="big">164 clicks</p><p>38,370 times shown on Google · 0.4% clicked · average position 32.9<br><small>28 days, read 24 Dec 2026. Real Google Search Console numbers, not guesses.</small></p>
- <p>Pages checked: 122/122 working. Jobs on list: 33. Blocked: 2.</p></section>
-<section class="card"><h2>🔴 Warnings first</h2><ul><li><b>P1</b> OPEN 25Dec Substack BLOCKED sign-in + Tabac opening-hours defect uncorrected on Substack (hours must not be claimed pre-opening; site opening targeted Feb 2027, in-store only)</li><li><b>P2</b> OPEN 25Dec FR 2027 title 67 chars (&gt;60) on https://tabacluxe.lu/fr/prix-cigarette-luxembourg-2027/ : 'Hausse prix cigarette Luxembourg 2027 : accise +0,30 € | Tabac Luxe' - only title_long left after meta trim</li><li><b>P1</b> 24Dec Tabac Winston link on Carrgo ukportwatch WordPress property, cross-brand like Carrgo Weebly case</li><li><b>P1</b> 16Dec congestion edition removed from sitemap 25Dec + dated-not-live labelling fixed; remaining: JS-only quote/contact form static fallback (Unverified 25Dec)</li><li><b>P2</b> News/press/methodology no quote link, blog isolation, schema gaps Organization42 Breadcrumb32</li><li><b>P2</b> Weekly bot knowledge update Fridays16:30 + own free public net access wired all 14; dashboard show version/date</li><li><b>P1</b> GSC data via BROWSER Search Console only (user 23Dec Stop to API/service-account/Ryze); latest manual 28d late 24Dec Tabac 334/11972/2.8%/11.0 Carrgo 164/38370/0.4%/32.9 - daily API collector NOT run, do not retry API route</li><li><b>P1</b> OPEN Independent citations still 0 both sites (own dataset updates are not independent citations); Zenodo/Kaggle/HF updated 25Dec, Substack blocked = separate P1 flag</li></ul></section>
-<section class="card"><h2>🟢 The team</h2><p>14 specialist bots, managed by Chippy. They research and prepare. They cannot publish, spend, or change a live website without your exact approval. Tabac Luxe changes also need a named human check first.</p><p>Crawler Bot · Keyword Bot · Content Bot · Link Bot · Conversion Bot · Technical Bot · Research Bot · Compliance Bot · Verifier Bot · Serp Domination Bot · Keyword Ownership Bot · Competitor Weakness Bot · Ranking Recovery Bot · Experiment Intelligence Bot</p></section>
-<section class="card"><h2>🟡 System status</h2><p>🟢 Single job list, Hermes local model and 14 bots working. Split GitHub tokens tested, old token revoked. 🟡 Paperclip not installed — safety check blocked it, not bypassed. This page is now the single dashboard; old dashboards replaced, data kept.</p></section>
-<section class="card"><h2>🟢 Money</h2><p>£0 extra per month. Free and open-source software only. Local Hermes model, no paid APIs.</p></section>
-<p><small>Built 2026-12-25T14:27:04.820Z from the single job list (ledger). This is the single dashboard. Old dashboards replaced 25 Dec 2026 — data kept, not deleted.</small></p>
-</main></body></html>
+*{box-sizing:border-box}body{font-family:system-ui,Arial,sans-serif;margin:0;background:#0f1420;color:#e8ecf4}
+a{color:#7cc4ff}header{padding:18px 22px;background:#161e30;border-bottom:1px solid #26324d;position:sticky;top:0;z-index:5}
+header h1{margin:0;font-size:24px}header p{margin:4px 0 0;color:#a9b6cc}
+.layout{display:flex;min-height:100vh}nav{width:210px;flex:0 0 210px;background:#121a2b;padding:16px 10px}
+nav button{display:block;width:100%;text-align:left;background:none;border:0;color:#cfe0f5;padding:11px 12px;border-radius:10px;font-size:16px;cursor:pointer}
+nav button.active,nav button:hover{background:#24365c;color:#fff}main{flex:1;padding:20px;max-width:1180px}
+section.page{display:none}section.page.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:#1a2438;border:1px solid #2a3a5c;border-radius:16px;padding:16px;margin:0 0 14px}
+.big{font-size:36px;font-weight:800;margin:4px 0}.meta,small{color:#a9b6cc}
+.next{background:#7a1f1f;border-color:#b23}table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:8px;border-bottom:1px solid #2a3a5c;text-align:left;vertical-align:top}
+.bar-row{display:grid;grid-template-columns:150px 1fr 70px;gap:10px;align-items:center;margin:8px 0}
+.bar{background:#2a3a5c;border-radius:99px;height:14px;overflow:hidden}.bar i{display:block;height:100%;background:#4da3ff}
+input,select{padding:9px;border-radius:9px;border:1px solid #2a3a5c;background:#121a2b;color:#fff;margin:0 8px 12px 0}
+.org{text-align:center}.org .boss{display:inline-block;background:#24365c;padding:14px 22px;border-radius:14px;font-size:20px;font-weight:700}
+details summary{cursor:pointer;color:#7cc4ff}@media(max-width:760px){.layout{flex-direction:column}nav{width:auto;flex:none;display:flex;flex-wrap:wrap}nav button{width:auto}}
+</style></head><body>
+<header><h1>🎛️ SEO Control — Carrgo + Tabac Luxe</h1>
+<p>One system. Plain English. Updated 25 Dec 2026 14:31 UTC. Nothing publishes without your exact approval. £0 extra per month.</p></header>
+<div class="layout"><nav id="nav">
+<button data-p="overview" class="active">🏠 Overview</button><button data-p="bots">🤖 Bots (team)</button>
+<button data-p="tasks">📋 Tasks (74)</button><button data-p="rankings">📈 Rankings</button>
+<button data-p="competitors">🥊 Competitors</button><button data-p="approvals">✋ Approvals (24)</button>
+<button data-p="alerts">🚨 Alerts (20)</button><button data-p="reports">🗞️ Reports</button></nav>
+<main>
+
+<section class="page active" id="overview">
+<div class="card next"><h2>👉 Your one next action</h2>
+<p class="big" style="font-size:20px">Sign in to Substack so we can remove the wrong Tabac Luxe opening-hours claim.</p>
+<p class="meta">The shop is not open yet (target Feb 2027), so hours must not be shown. Everything else can wait.</p></div>
+<div class="grid">
+<div class="card"><h3>🟢 Tabac Luxe — Google clicks</h3><p class="big">334</p><p>11,972 times shown · 2.8% clicked · average position 11<br><small>28 days, read 24 Dec 2026. Real Google numbers.</small></p>
+<p class="meta">Pages checked: 644/644 working · Jobs: 41</p></div>
+<div class="card"><h3>🟡 Carrgo — Google clicks</h3><p class="big">164</p><p>38,370 times shown · 0.4% clicked · average position 32.9<br><small>28 days, read 24 Dec 2026. Shown a lot, clicked rarely — position is the problem.</small></p>
+<p class="meta">Pages checked: 122/122 working · Jobs: 33</p></div>
+<div class="card"><h3>📋 Work list</h3><p class="big">74 jobs</p>
+<p>9 done &amp; checked · 41 being watched<br>
+24 waiting your approval · 4 blocked · 20 open warnings</p></div>
+<div class="card"><h3>🔗 Links today (25 Dec)</h3><p class="big">3/3 + 3/3</p>
+<p>Tabac Luxe 3 proven links, Carrgo 3 proven links. “Proven” = live, checked, correct wording.</p>
+<p class="meta">Links other people gave us freely: still 0. That is the gap.</p></div>
+</div>
+<div class="card"><h3>🎯 Where we stand vs 31 Dec checkpoint</h3>
+<div class="bar-row"><span>Tabac clicks</span><div class="bar"><i style="width:95%"></i></div><b>334</b><small>target 350</small></div><div class="bar-row"><span>Tabac shown</span><div class="bar"><i style="width:100%"></i></div><b>11,972</b><small>target 12,000</small></div>
+<div class="bar-row"><span>Carrgo clicks</span><div class="bar"><i style="width:82%"></i></div><b>164</b><small>target 200</small></div><div class="bar-row"><span>Carrgo shown</span><div class="bar"><i style="width:96%"></i></div><b>38,370</b><small>target 40,000</small></div>
+<p class="meta">Tabac nearly there. Carrgo clicks and click-rate are behind — fixing position matters more than more pages.</p></div>
+<div class="card"><h3>⚙️ System status</h3><p>🟢 One job list, 14 bots, local Hermes brain working. Split GitHub tokens tested, old token deleted.<br>
+🟡 Paperclip manager layer not installed — its safety check blocked it and we did not bypass it. This dashboard does the job meanwhile.<br>
+🟢 Cost: £0 extra. Free software only.</p></div>
+</section>
+
+<section class="page" id="bots"><h2>🤖 The team — who does what</h2>
+<div class="card org"><span class="boss">🧠 Chippy — manager</span><p class="meta">Sets priorities, checks proof, owns mistakes, asks you before anything goes live.<br>⬇ manages 14 specialist bots (one brain, Hermes local model, one job at a time so it never overloads)</p></div>
+<div class="grid"><div class="card bot"><h3>🤖 Crawler Bot</h3><p>Crawl every accessible sitemap page both sites; detect status/canonical/noindex/title/meta/H1/schema/hreflang/internal-link/orphan/duplicate/thin changes via incremental diff.</p>
+    <p class="meta">0 jobs on the list · 0 done &amp; checked · 0 blocked</p>
+    <details><summary>What it does each day</summary><ul><li>Run/read incremental crawl diff (full Mondays); report only changes + regressions</li><li>Check new/removed URLs, broken internal links, orphans, duplicate titles/metas</li><li>Flag pages with missing/long meta, thin content, missing hreflang (Tabac)</li></ul></details></div><div class="card bot"><h3>🤖 Keyword Bot</h3><p>Independently research rankings, CTR, striking distance, cannibalisation and search intent from GSC/Bing data + SERPs + competitors.</p>
+    <p class="meta">10 jobs on the list · 0 done &amp; checked · 0 blocked</p>
+    <details><summary>What it does each day</summary><ul><li>Analyse latest GSC/Bing exports (country-filtered); striking distance pos 4-20, low-CTR high-impression queries</li><li>Discover keyword/intent gaps vs competitors; cannibalisation register updates</li><li>Score commercial importance; recommend exact page/title/meta/internal-link actions</li></ul></details></div><div class="card bot"><h3>🤖 Content Bot</h3><p>Study competing content and intent; prepare drafts/rewrites/FAQs/translations that are evidence-backed and compliant.</p>
+    <p class="meta">2 jobs on the list · 2 done &amp; checked · 0 blocked</p>
+    <details><summary>What it does each day</summary><ul><li>Audit top money pages vs SERP winners: depth, direct answers, methodology, official sources</li><li>Prepare draft fixes/new pages as tasks awaiting user approval; never publish</li><li>Translation quality checks per language; duplicate/thin page consolidation proposals</li></ul></details></div><div class="card bot"><h3>🤖 Link Bot</h3><p>Research competitor backlinks and qualifying opportunities; deliver 3 proven live qualifying dofollow links/day/site Mon-Fri with evidence.</p>
+    <p class="meta">2 jobs on the list · 0 done &amp; checked · 0 blocked</p>
+    <details><summary>What it does each day</summary><ul><li>Prospect relevance/authority (exchanges DA/DR 40+ dofollow only, reciprocal agreed before outbound)</li><li>Verify live exact-target anchor, no nofollow/ugc/sponsored; record URL/anchor/date/evidence; monitor survival/indexing</li><li>Escalate shortfall honestly; never buy/manufacture, never report opportunity as acquired</li></ul></details></div><div class="card bot"><h3>🤖 Conversion Bot</h3><p>Study landing pages, CTAs, trust, friction and journeys; turn existing traffic into enquiries (Carrgo) / launch readiness (Tabac).</p>
+    <p class="meta">2 jobs on the list · 0 done &amp; checked · 0 blocked</p>
+    <details><summary>What it does each day</summary><ul><li>Audit above-fold offer, CTA clarity, trust signals, contact friction on money pages</li><li>CTR snippet improvements with keyword bot; funnel drop-off where GA4/data exists</li><li>Propose experiments with before/after measure 7/14/28/90d</li></ul></details></div><div class="card bot"><h3>🤖 Technical Bot</h3><p>Independently investigate indexing, rendering, speed, sitemap, robots, canonical, hreflang, schema; prepare precise fixes.</p>
+    <p class="meta">5 jobs on the list · 1 done &amp; checked · 1 blocked</p>
+    <details><summary>What it does each day</summary><ul><li>Index coverage vs sitemap; canonical/hreflang/schema validation; orphan/internal-link architecture</li><li>Prepare exact change packages (files/URLs) for user approval; one batched push</li><li>Recovery: ranking/indexing drops, status errors — critical task, pre-empts opportunity work</li></ul></details></div><div class="card bot"><h3>🤖 Research Bot</h3><p>Independently investigate competitors, official sources, industry developments, AI-search visibility and market opportunities.</p>
+    <p class="meta">13 jobs on the list · 0 done &amp; checked · 0 blocked</p>
+    <details><summary>What it does each day</summary><ul><li>Competitor gap/SERP/AI-citation checks; official-source evidence (customs/excise/GOV.UK/EU) with expiry dates</li><li>ChatGPT Free daily input when signed in; vet claims before use, never copy unverified</li><li>Maintain evidence libraries; Carrgo Port Evidence Ledger controlled asset (approval-only release)</li></ul></details></div><div class="card bot"><h3>🤖 Compliance Bot</h3><p>Check legal restrictions and unsupported business claims; blocking gate that no score can outweigh.</p>
+    <p class="meta">3 jobs on the list · 2 done &amp; checked · 0 blocked</p>
+    <details><summary>What it does each day</summary><ul><li>Review proposed content/links/claims per country before scaling; maintain blocked list</li><li>Verify business facts: premises, hours, prices, reviews, trading history — unverified = blocked</li><li>Prepare legal-review packs/questions; record sign-off only when actually given</li></ul></details></div><div class="card bot"><h3>🤖 Verifier Bot</h3><p>Independently check proposed and completed work; controls completion status. Never verifies own work.</p>
+    <p class="meta">19 jobs on the list · 0 done &amp; checked · 1 blocked</p>
+    <details><summary>What it does each day</summary><ul><li>Fetch live URLs/sitemaps; status/canonical/robots/hreflang/schema/mobile/internal links/rendering/indexing</li><li>Reject false completion, regressions, opportunity-as-link, draft-as-published</li><li>Close tasks completed/blocked/failed with evidence; schedule 7/14/28/90d result checks</li></ul></details></div><div class="card bot"><h3>🤖 Serp Domination Bot</h3><p>Understand and challenge top-ranking pages for priority keywords.</p>
+    <p class="meta">3 jobs on the list · 2 done &amp; checked · 0 blocked</p>
+    <details><summary>What it does each day</summary><ul><li>Rotate priority keywords (max 5/day/site within budget): top-10 Google + Bing results, ranking pages not just domains, intent, content coverage/quality, internal links, SERP features/AI Overviews, backlink signals from free sources only</li><li>Record what competitors fail to answer; page-by-page attack plan: competitor, keyword, page, weakness, our action</li><li>Never invent competitor weakness/rank/volume; unverified = labelled Unverified, no action until evidence</li></ul></details></div><div class="card bot"><h3>🤖 Keyword Ownership Bot</h3><p>Every target keyword has one correct landing page; no cannibalisation.</p>
+    <p class="meta">3 jobs on the list · 0 done &amp; checked · 2 blocked</p>
+    <details><summary>What it does each day</summary><ul><li>Maintain sites/*/keyword-ownership.json: primary/secondary, intent, target URL, current/competitor rank, supporting pages, internal links, cannibalisation risk, commercial value, evidence label/date</li><li>Framework 100-200 valuable targets/site, built in tiers; seeded entries unverified until GSC/SERP evidence; prune vanity terms</li><li>Flag two pages competing, orphan targets, wrong-intent owners; propose merge/redirect/internal-link fix as task (user approval to publish)</li></ul></details></div><div class="card bot"><h3>🤖 Competitor Weakness Bot</h3><p>Find gaps competitors have not addressed.</p>
+    <p class="meta">6 jobs on the list · 2 done &amp; checked · 0 blocked</p>
+    <details><summary>What it does each day</summary><ul><li>Competitor keyword/content/link gaps from free evidence; editorial sites linking several competitors not us (prospect research only, no outreach without user approval)</li><li>Unanswered questions, outdated/thin competitor pages, missing official-source depth, AI-citation gaps</li><li>Score gap by commercial value x winnability; weakness must be observed, not assumed</li></ul></details></div><div class="card bot"><h3>🤖 Ranking Recovery Bot</h3><p>Detect and investigate lost visibility immediately.</p>
+    <p class="meta">2 jobs on the list · 0 done &amp; checked · 0 blocked</p>
+    <details><summary>What it does each day</summary><ul><li>Daily diff: indexing loss, canonical/noindex change, broken/redirect, sitemap/hreflang/schema regression, ranking/CTR drop vs baseline, lost links</li><li>Distinguish genuine drop from daily fluctuation: require GSC country data + crawl evidence, 2 signals before critical</li><li>Recovery pre-empts opportunity work; rollback plan per change; verifier confirms fix live, monitor 7/14/28/90d</li></ul></details></div><div class="card bot"><h3>🤖 Experiment Intelligence Bot</h3><p>Learn from every approved SEO change.</p>
+    <p class="meta">2 jobs on the list · 0 done &amp; checked · 0 blocked</p>
+    <details><summary>What it does each day</summary><ul><li>Experiment lab: one weakness, one change, before snapshot, hypothesis, user approval, live verify, 7/14/28/90d GSC measurement, keep/revert decision, rollback record</li><li>Never change 10 things at once on a page; log in sites/*/experiments.json; unsuccessful experiments recorded equally</li><li>Reinvest effort only in change types with measured wins; report pass/fail plainly vs baseline</li></ul></details></div></div>
+<div class="card"><h3>Rules every bot follows</h3><ul>
+<li>Research and prepare only — no publishing, spending or website changes without your exact approval.</li>
+<li>Carrgo and Tabac Luxe kept fully separate. Never cross-linked.</li>
+<li>“Done” only after a different bot checks it live.</li>
+<li>Tabac Luxe changes also need a named human check (not named yet — decision needed).</li></ul></div></section>
+
+<section class="page" id="tasks"><h2>📋 All 74 jobs</h2>
+<input id="q" placeholder="Search jobs…" oninput="filterTasks()">
+<select id="fb" onchange="filterTasks()"><option value="">Both businesses</option><option value="tabac-luxe">Tabac Luxe</option><option value="carrgo">Carrgo</option></select>
+<select id="fs" onchange="filterTasks()"><option value="">Any status</option><option value="verified">Done &amp; checked</option><option value="monitoring">Watching</option><option value="proposed">Waiting approval</option><option value="blocked">Blocked</option></select>
+<div class="card"><table id="taskTable"><tr><th>ID</th><th>Business</th><th>Job</th><th>Bot</th><th>Priority</th><th>Status</th><th>Score</th></tr><tr data-brand="tabac-luxe" data-status="verified" data-pri="P0">
+<td><b>SEO-001</b></td><td>Tabac Luxe</td><td>Compliance claims verified/removed + legal clearance recorded (user-stated 22Dec)</td>
+<td>Compliance</td><td>🔴 Urgent</td>
+<td>✅ Done & checked</td><td>75</td></tr><tr data-brand="tabac-luxe" data-status="verified" data-pri="P0">
+<td><b>SEO-002</b></td><td>Tabac Luxe</td><td>Legal sign-off brand+price FR/BE/DE/GB recorded (user-stated 22Dec)</td>
+<td>Compliance</td><td>🔴 Urgent</td>
+<td>✅ Done & checked</td><td>70.5</td></tr><tr data-brand="tabac-luxe" data-status="verified" data-pri="P1">
+<td><b>SEO-003</b></td><td>Tabac Luxe</td><td>Staged gaps batch live: sitemap index, 28 metas, customs links (commit 70cfce2)</td>
+<td>Technical</td><td>🟠 Important</td>
+<td>✅ Done & checked</td><td>72.5</td></tr><tr data-brand="tabac-luxe" data-status="blocked" data-pri="P1">
+<td><b>SEO-004</b></td><td>Tabac Luxe</td><td>6 hreflang reciprocal errors (Ahrefs) - user said leave for now 20 Dec</td>
+<td>Technical</td><td>🟠 Important</td>
+<td>⛔ Blocked</td><td>63.5</td></tr><tr data-brand="tabac-luxe" data-status="verified" data-pri="P5">
+<td><b>SEO-005</b></td><td>Tabac Luxe</td><td>January 2027 excise prices: verify enacted law, publish verified prices 1-3 Jan all languages</td>
+<td>Content</td><td>⚪ Later</td>
+<td>✅ Done & checked</td><td>80.5</td></tr><tr data-brand="carrgo" data-status="monitoring" data-pri="P3">
+<td><b>SEO-006</b></td><td>Carrgo</td><td>CTR: homepage pos 41 / congestion intent - title/meta + internal links, measure vs baseline</td>
+<td>Keyword</td><td>🔵 Planned</td>
+<td>👀 Watching</td><td>82.3</td></tr><tr data-brand="carrgo" data-status="verified" data-pri="P5">
+<td><b>SEO-007</b></td><td>Carrgo</td><td>Route fan-out + congestion/customs bridges LIVE 21 Dec (main f322b42, gh-pages c1b3484)</td>
+<td>Content</td><td>⚪ Later</td>
+<td>✅ Done & checked</td><td>76.8</td></tr><tr data-brand="carrgo" data-status="blocked" data-pri="P1">
+<td><b>SEO-008</b></td><td>Carrgo</td><td>Ahrefs recrawl verify score after 20 Dec error fixes (sitemap 117)</td>
+<td>Verifier</td><td>🟠 Important</td>
+<td>⛔ Blocked</td><td>58.5</td></tr><tr data-brand="carrgo" data-status="monitoring" data-pri="P5">
+<td><b>SEO-009@carrgo</b></td><td>Carrgo</td><td>Daily link proof gate: 3 proven dofollow/day/site Mon-Fri, escalate shortfall</td>
+<td>Link</td><td>⚪ Later</td>
+<td>👀 Watching</td><td>71.5</td></tr><tr data-brand="tabac-luxe" data-status="monitoring" data-pri="P5">
+<td><b>SEO-009@tabac-luxe</b></td><td>Tabac Luxe</td><td>Daily link proof gate: 3 proven dofollow/day/site Mon-Fri, escalate shortfall</td>
+<td>Link</td><td>⚪ Later</td>
+<td>👀 Watching</td><td>71.5</td></tr><tr data-brand="carrgo" data-status="monitoring" data-pri="P5">
+<td><b>SEO-010@carrgo</b></td><td>Carrgo</td><td>AI citation monthly log baseline - first run January</td>
+<td>Research</td><td>⚪ Later</td>
+<td>👀 Watching</td><td>57.3</td></tr><tr data-brand="tabac-luxe" data-status="monitoring" data-pri="P5">
+<td><b>SEO-010@tabac-luxe</b></td><td>Tabac Luxe</td><td>AI citation monthly log baseline - first run January</td>
+<td>Research</td><td>⚪ Later</td>
+<td>👀 Watching</td><td>57.3</td></tr><tr data-brand="carrgo" data-status="monitoring" data-pri="P6">
+<td><b>SEO-011</b></td><td>Carrgo</td><td>CONTROLLED: UK Port Evidence Ledger - maintain evidence, verifier checks, user approves any publish/Zenodo/link/outreach</td>
+<td>Research</td><td>⚪ Background</td>
+<td>👀 Watching</td><td>69.5</td></tr><tr data-brand="carrgo" data-status="monitoring" data-pri="P6">
+<td><b>SEO-012@carrgo</b></td><td>Carrgo</td><td>Search data: GSC+Bing checked, GA4 imported 22Dec; pages/channels/returning detail pending</td>
+<td>Chippy</td><td>⚪ Background</td>
+<td>👀 Watching</td><td>78.5</td></tr><tr data-brand="tabac-luxe" data-status="monitoring" data-pri="P6">
+<td><b>SEO-012@tabac-luxe</b></td><td>Tabac Luxe</td><td>Search data: GSC+Bing checked, GA4 imported 22Dec; pages/channels/returning detail pending</td>
+<td>Chippy</td><td>⚪ Background</td>
+<td>👀 Watching</td><td>78.5</td></tr><tr data-brand="tabac-luxe" data-status="monitoring" data-pri="P3">
+<td><b>SEO-013</b></td><td>Tabac Luxe</td><td>France targeting: keyword CTR/striking-distance + FR content/customs + FR link rotation</td>
+<td>Keyword</td><td>🔵 Planned</td>
+<td>👀 Watching</td><td>88.3</td></tr><tr data-brand="tabac-luxe" data-status="monitoring" data-pri="P3">
+<td><b>SEO-014</b></td><td>Tabac Luxe</td><td>Belgium targeting: fr-BE/nl-BE split + BE content/customs + BE link rotation</td>
+<td>Keyword</td><td>🔵 Planned</td>
+<td>👀 Watching</td><td>83.3</td></tr><tr data-brand="tabac-luxe" data-status="monitoring" data-pri="P3">
+<td><b>SEO-015</b></td><td>Tabac Luxe</td><td>Germany targeting: DE keyword repair pos17.3 + DE/Trier content + DE link rotation</td>
+<td>Keyword</td><td>🔵 Planned</td>
+<td>👀 Watching</td><td>79.8</td></tr><tr data-brand="tabac-luxe" data-status="monitoring" data-pri="P3">
+<td><b>SEO-016</b></td><td>Tabac Luxe</td><td>Netherlands targeting: NL keyword/shag intent + NL content/customs + NL link rotation</td>
+<td>Keyword</td><td>🔵 Planned</td>
+<td>👀 Watching</td><td>75.8</td></tr><tr data-brand="tabac-luxe" data-status="monitoring" data-pri="P3">
+<td><b>SEO-017</b></td><td>Tabac Luxe</td><td>GB targeting: EN keyword/UK customs allowance + EN content depth + GB link rotation</td>
+<td>Keyword</td><td>🔵 Planned</td>
+<td>👀 Watching</td><td>71.8</td></tr><tr data-brand="tabac-luxe" data-status="monitoring" data-pri="P6">
+<td><b>SEO-018</b></td><td>Tabac Luxe</td><td>Poland targeting: PL keyword baseline discovery + PL content audit + PL link prospects</td>
+<td>Research</td><td>⚪ Background</td>
+<td>👀 Watching</td><td>60</td></tr><tr data-brand="carrgo" data-status="verified" data-pri="P3">
+<td><b>SEO-019@carrgo</b></td><td>Carrgo</td><td>Ranking Domination: SERP attack plans top-5 priority keywords/site/week (competitor+page+weakness)</td>
+<td>Serp Domination</td><td>🔵 Planned</td>
+<td>✅ Done & checked</td><td>78.8</td></tr><tr data-brand="tabac-luxe" data-status="verified" data-pri="P3">
+<td><b>SEO-019@tabac-luxe</b></td><td>Tabac Luxe</td><td>Ranking Domination: SERP attack plans top-5 priority keywords/site/week (competitor+page+weakness)</td>
+<td>Serp Domination</td><td>🔵 Planned</td>
+<td>✅ Done & checked</td><td>78.8</td></tr><tr data-brand="carrgo" data-status="blocked" data-pri="P3">
+<td><b>SEO-020@carrgo</b></td><td>Carrgo</td><td>Keyword ownership maps: verify Tier2 seeds with GSC/SERP, expand toward 100-200/site, cannibalisation register</td>
+<td>Keyword Ownership</td><td>🔵 Planned</td>
+<td>⛔ Blocked</td><td>76.3</td></tr><tr data-brand="tabac-luxe" data-status="blocked" data-pri="P3">
+<td><b>SEO-020@tabac-luxe</b></td><td>Tabac Luxe</td><td>Keyword ownership maps: verify Tier2 seeds with GSC/SERP, expand toward 100-200/site, cannibalisation register</td>
+<td>Keyword Ownership</td><td>🔵 Planned</td>
+<td>⛔ Blocked</td><td>76.3</td></tr><tr data-brand="carrgo" data-status="verified" data-pri="P5">
+<td><b>SEO-021@carrgo</b></td><td>Carrgo</td><td>Competitor weakness + link displacement prospects (research only, proof gate 3/day Mon-Fri)</td>
+<td>Competitor Weakness</td><td>⚪ Later</td>
+<td>✅ Done & checked</td><td>72</td></tr><tr data-brand="tabac-luxe" data-status="verified" data-pri="P5">
+<td><b>SEO-021@tabac-luxe</b></td><td>Tabac Luxe</td><td>Competitor weakness + link displacement prospects (research only, proof gate 3/day Mon-Fri)</td>
+<td>Competitor Weakness</td><td>⚪ Later</td>
+<td>✅ Done & checked</td><td>72</td></tr><tr data-brand="carrgo" data-status="monitoring" data-pri="P2">
+<td><b>SEO-022@carrgo</b></td><td>Carrgo</td><td>Ranking recovery detector: daily diff, genuine-drop 2-signal rule, rollback plans</td>
+<td>Ranking Recovery</td><td>🟡 Soon</td>
+<td>👀 Watching</td><td>77.3</td></tr><tr data-brand="tabac-luxe" data-status="monitoring" data-pri="P2">
+<td><b>SEO-022@tabac-luxe</b></td><td>Tabac Luxe</td><td>Ranking recovery detector: daily diff, genuine-drop 2-signal rule, rollback plans</td>
+<td>Ranking Recovery</td><td>🟡 Soon</td>
+<td>👀 Watching</td><td>77.3</td></tr><tr data-brand="carrgo" data-status="monitoring" data-pri="P6">
+<td><b>SEO-023@carrgo</b></td><td>Carrgo</td><td>Experiment lab: log every approved change, 7/14/28/90d keep/revert, lessons</td>
+<td>Experiment Intelligence</td><td>⚪ Background</td>
+<td>👀 Watching</td><td>73.3</td></tr><tr data-brand="tabac-luxe" data-status="monitoring" data-pri="P6">
+<td><b>SEO-023@tabac-luxe</b></td><td>Tabac Luxe</td><td>Experiment lab: log every approved change, 7/14/28/90d keep/revert, lessons</td>
+<td>Experiment Intelligence</td><td>⚪ Background</td>
+<td>👀 Watching</td><td>73.3</td></tr><tr data-brand="carrgo" data-status="monitoring" data-pri="P3">
+<td><b>SEO-024</b></td><td>Carrgo</td><td>Page ranking scores /100: commercial pages &lt;60 high priority, &lt;75 investigate</td>
+<td>Keyword Ownership</td><td>🔵 Planned</td>
+<td>👀 Watching</td><td>74</td></tr><tr data-brand="tabac-luxe" data-status="monitoring" data-pri="P0">
+<td><b>SEO-025</b></td><td>Tabac Luxe</td><td>Multilingual ranking engine FR/BE/NL/DE/GB/PL/LU active + page scores</td>
+<td>Serp Domination</td><td>🔴 Urgent</td>
+<td>👀 Watching</td><td>74.3</td></tr><tr data-brand="carrgo" data-status="monitoring" data-pri="P1">
+<td><b>SEO-026@carrgo</b></td><td>Carrgo</td><td>Technical ranking protection: canonical/noindex/rendering/hreflang/schema monitor + before/after rollback</td>
+<td>Technical</td><td>🟠 Important</td>
+<td>👀 Watching</td><td>74.3</td></tr><tr data-brand="tabac-luxe" data-status="monitoring" data-pri="P1">
+<td><b>SEO-026@tabac-luxe</b></td><td>Tabac Luxe</td><td>Technical ranking protection: canonical/noindex/rendering/hreflang/schema monitor + before/after rollback</td>
+<td>Technical</td><td>🟠 Important</td>
+<td>👀 Watching</td><td>74.3</td></tr><tr data-brand="carrgo" data-status="monitoring" data-pri="P5">
+<td><b>SEO-027@carrgo</b></td><td>Carrgo</td><td>Competitor surveillance baseline + meaningful-change alerts</td>
+<td>Competitor Weakness</td><td>⚪ Later</td>
+<td>👀 Watching</td><td>68</td></tr><tr data-brand="tabac-luxe" data-status="monitoring" data-pri="P5">
+<td><b>SEO-027@tabac-luxe</b></td><td>Tabac Luxe</td><td>Competitor surveillance baseline + meaningful-change alerts</td>
+<td>Competitor Weakness</td><td>⚪ Later</td>
+<td>👀 Watching</td><td>68</td></tr><tr data-brand="carrgo" data-status="monitoring" data-pri="P6">
+<td><b>SEO-028@carrgo</b></td><td>Carrgo</td><td>Search demand radar weekly scan (emerging queries/regulation/seasonal)</td>
+<td>Research</td><td>⚪ Background</td>
+<td>👀 Watching</td><td>68</td></tr><tr data-brand="tabac-luxe" data-status="monitoring" data-pri="P6">
+<td><b>SEO-028@tabac-luxe</b></td><td>Tabac Luxe</td><td>Search demand radar weekly scan (emerging queries/regulation/seasonal)</td>
+<td>Research</td><td>⚪ Background</td>
+<td>👀 Watching</td><td>68</td></tr><tr data-brand="carrgo" data-status="monitoring" data-pri="P4">
+<td><b>SEO-029</b></td><td>Carrgo</td><td>Commercial conversion intelligence: page-&gt;enquiry/quote mapping</td>
+<td>Conversion</td><td>⚪ Later</td>
+<td>👀 Watching</td><td>68</td></tr><tr data-brand="tabac-luxe" data-status="monitoring" data-pri="P4">
+<td><b>SEO-030</b></td><td>Tabac Luxe</td><td>Commercial conversion intelligence: lawful business-info engagement only</td>
+<td>Conversion</td><td>⚪ Later</td>
+<td>👀 Watching</td><td>68</td></tr><tr data-brand="carrgo" data-status="monitoring" data-pri="P5">
+<td><b>SEO-031</b></td><td>Carrgo</td><td>Carrgo Industry Intelligence Network: newsroom/Data Observatory/source desk, weekly editions, citations</td>
+<td>Research</td><td>⚪ Later</td>
+<td>👀 Watching</td><td>—</td></tr><tr data-brand="carrgo" data-status="monitoring" data-pri="P6">
+<td><b>SEO-032</b></td><td>Carrgo</td><td>Carrgo Authority Acceleration Section12: 8 non-outreach strategies, activity targets, scorecard</td>
+<td>Research</td><td>⚪ Background</td>
+<td>👀 Watching</td><td>—</td></tr><tr data-brand="carrgo" data-status="monitoring" data-pri="P6">
+<td><b>SEO-033</b></td><td>Carrgo</td><td>Carrgo Phase3 Authority Acquisition 30d: UK+Ireland Port Inbound Weekly Series campaign</td>
+<td>Research</td><td>⚪ Background</td>
+<td>👀 Watching</td><td>—</td></tr><tr data-brand="carrgo" data-status="monitoring" data-pri="P6">
+<td><b>SEO-034</b></td><td>Carrgo</td><td>Carrgo Master OS 10-phase Authority Acceleration 90d to 21Mar2027 cumulative parallel</td>
+<td>Research</td><td>⚪ Background</td>
+<td>👀 Watching</td><td>—</td></tr><tr data-brand="carrgo" data-status="monitoring" data-pri="P6">
+<td><b>SEO-035</b></td><td>Carrgo</td><td>FINAL Master Directive start 22Dec2026 integrated MasterOS first30d execution</td>
+<td>Research</td><td>⚪ Background</td>
+<td>👀 Watching</td><td>—</td></tr><tr data-brand="tabac-luxe" data-status="monitoring" data-pri="P6">
+<td><b>SEO-036</b></td><td>Tabac Luxe</td><td>Tabac Master OS 11-programme Authority system 90d to 22Mar2027 (equal Carrgo, tobacco-adapted)</td>
+<td>Research</td><td>⚪ Background</td>
+<td>👀 Watching</td><td>—</td></tr><tr data-brand="tabac-luxe" data-status="monitoring" data-pri="P0">
+<td><b>SEO-037</b></td><td>Tabac Luxe</td><td>Tabac legal/compliance + country intelligence: sign-off chase, claims diff, FR/BE/DE/NL/GB/PL tribunal-ready</td>
+<td>Compliance</td><td>🔴 Urgent</td>
+<td>👀 Watching</td><td>—</td></tr><tr data-brand="tabac-luxe" data-status="monitoring" data-pri="P5">
+<td><b>SEO-038</b></td><td>Tabac Luxe</td><td>Tabac price/excise monitoring + competitor price surveillance DAILY DFS diff (SEO-046) + Tue weekly reconciliation</td>
+<td>Competitor Weakness</td><td>⚪ Later</td>
+<td>👀 Watching</td><td>—</td></tr><tr data-brand="tabac-luxe" data-status="monitoring" data-pri="P5">
+<td><b>SEO-039</b></td><td>Tabac Luxe</td><td>Tabac original dataset/visual + authority non-outreach + AI citations (publish-ready)</td>
+<td>Research</td><td>⚪ Later</td>
+<td>👀 Watching</td><td>—</td></tr><tr data-brand="tabac-luxe" data-status="monitoring" data-pri="P1">
+<td><b>SEO-040</b></td><td>Tabac Luxe</td><td>Tabac indexing/thin repair prep + CTR experiments + conversion/bank proof monthly</td>
+<td>Technical</td><td>🟠 Important</td>
+<td>👀 Watching</td><td>—</td></tr><tr data-brand="carrgo" data-status="proposed" data-pri="P3">
+<td><b>SEO-041</b></td><td>Carrgo</td><td>GSC Master Intelligence: daily/weekly/monthly collector+analyser+reports, baseline 28v28+90v90 on API access</td>
+<td>Keyword</td><td>🔵 Planned</td>
+<td>📝 Waiting your approval</td><td>—</td></tr><tr data-brand="tabac-luxe" data-status="proposed" data-pri="P3">
+<td><b>SEO-042</b></td><td>Tabac Luxe</td><td>GSC Master Intelligence Tabac parity: country FR/BE/NL/DE/GB/PL/LU daily/weekly/monthly, baseline on API access</td>
+<td>Keyword</td><td>🔵 Planned</td>
+<td>📝 Waiting your approval</td><td>—</td></tr><tr data-brand="carrgo" data-status="proposed" data-pri="P3">
+<td><b>SEO-043</b></td><td>Carrgo</td><td>Position-#1 programme Carrgo: weighted scoring register, baseline 28v28+90v90 decision report, GA4/enquiries evidence stack</td>
+<td>Keyword</td><td>🔵 Planned</td>
+<td>📝 Waiting your approval</td><td>—</td></tr><tr data-brand="tabac-luxe" data-status="proposed" data-pri="P3">
+<td><b>SEO-044</b></td><td>Tabac Luxe</td><td>Position-#1 programme Tabac parity: weighted scoring register FR/BE/DE/NL/GB/PL/LU, baseline decision report, GA4 evidence stack</td>
+<td>Keyword</td><td>🔵 Planned</td>
+<td>📝 Waiting your approval</td><td>—</td></tr><tr data-brand="carrgo" data-status="proposed" data-pri="P6">
+<td><b>SEO-045@carrgo</b></td><td>Carrgo</td><td>Flag improvements dashboard+chat rule: audit flags P1-P3 both sites, same-run flagging, stale-flag removal</td>
+<td>Verifier</td><td>⚪ Background</td>
+<td>📝 Waiting your approval</td><td>—</td></tr><tr data-brand="tabac-luxe" data-status="proposed" data-pri="P6">
+<td><b>SEO-045@tabac-luxe</b></td><td>Tabac Luxe</td><td>Flag improvements dashboard+chat rule: audit flags P1-P3 both sites, same-run flagging, stale-flag removal</td>
+<td>Verifier</td><td>⚪ Background</td>
+<td>📝 Waiting your approval</td><td>—</td></tr><tr data-brand="tabac-luxe" data-status="monitoring" data-pri="P1">
+<td><b>SEO-046</b></td><td>Tabac Luxe</td><td>Daily DFS+competitor monitor Tabac Mon-Fri: 07:30 diff prices/content/title, 13:30 prepare fixes, 17:30 flag top dashboard+chat, publish exact approval only</td>
+<td>Competitor Weakness</td><td>🟠 Important</td>
+<td>👀 Watching</td><td>80.3</td></tr><tr data-brand="carrgo" data-status="proposed" data-pri="P5">
+<td><b>SEO-047@carrgo</b></td><td>Carrgo</td><td>SEO Intelligence Defect Detection Control Centre permanent: registers, daily completeness score, competitor depth, anti-failure, flags top dashboard+chat</td>
+<td>Verifier</td><td>⚪ Later</td>
+<td>📝 Waiting your approval</td><td>—</td></tr><tr data-brand="tabac-luxe" data-status="proposed" data-pri="P5">
+<td><b>SEO-047@tabac-luxe</b></td><td>Tabac Luxe</td><td>SEO Intelligence Defect Detection Control Centre permanent: registers, daily completeness score, competitor depth, anti-failure, flags top dashboard+chat</td>
+<td>Verifier</td><td>⚪ Later</td>
+<td>📝 Waiting your approval</td><td>—</td></tr><tr data-brand="carrgo" data-status="proposed" data-pri="P3">
+<td><b>SEO-048@carrgo</b></td><td>Carrgo</td><td>7 intelligence systems + red alerts + Sunday self-improve permanent: blind-spot, competitor change, forecast, cannibalisation, conversion, independent QA, opportunity-to-results; no new general bots</td>
+<td>Verifier</td><td>🔵 Planned</td>
+<td>📝 Waiting your approval</td><td>—</td></tr><tr data-brand="tabac-luxe" data-status="proposed" data-pri="P3">
+<td><b>SEO-048@tabac-luxe</b></td><td>Tabac Luxe</td><td>7 intelligence systems + red alerts + Sunday self-improve permanent: blind-spot, competitor change, forecast, cannibalisation, conversion, independent QA, opportunity-to-results; no new general bots</td>
+<td>Verifier</td><td>🔵 Planned</td>
+<td>📝 Waiting your approval</td><td>—</td></tr><tr data-brand="carrgo" data-status="proposed" data-pri="P6">
+<td><b>SEO-049@carrgo</b></td><td>Carrgo</td><td>Operational stability &amp; continuous assurance + Sunday reliability report</td>
+<td>Verifier</td><td>⚪ Background</td>
+<td>📝 Waiting your approval</td><td>—</td></tr><tr data-brand="tabac-luxe" data-status="proposed" data-pri="P6">
+<td><b>SEO-049@tabac-luxe</b></td><td>Tabac Luxe</td><td>Operational stability &amp; continuous assurance + Sunday reliability report</td>
+<td>Verifier</td><td>⚪ Background</td>
+<td>📝 Waiting your approval</td><td>—</td></tr><tr data-brand="carrgo" data-status="proposed" data-pri="P6">
+<td><b>SEO-050@carrgo</b></td><td>Carrgo</td><td>14-day KPI targets 23Dec-6Jan + 7Jan evidence review (discoveries not task count)</td>
+<td>Verifier</td><td>⚪ Background</td>
+<td>📝 Waiting your approval</td><td>—</td></tr><tr data-brand="tabac-luxe" data-status="proposed" data-pri="P6">
+<td><b>SEO-050@tabac-luxe</b></td><td>Tabac Luxe</td><td>14-day KPI targets 23Dec-6Jan + 7Jan evidence review (discoveries not task count)</td>
+<td>Verifier</td><td>⚪ Background</td>
+<td>📝 Waiting your approval</td><td>—</td></tr><tr data-brand="carrgo" data-status="proposed" data-pri="P6">
+<td><b>SEO-051@carrgo</b></td><td>Carrgo</td><td>GSC activation readiness: per-property verify https://www.carrgo.co.uk/ + https://tabacluxe.lu/, auto baseline 28v28+90v90, separate opportunity registers, daily/weekly/fortnightly/monthly monitoring (existing collector, no duplicate)</td>
+<td>Verifier</td><td>⚪ Background</td>
+<td>📝 Waiting your approval</td><td>—</td></tr><tr data-brand="tabac-luxe" data-status="proposed" data-pri="P6">
+<td><b>SEO-051@tabac-luxe</b></td><td>Tabac Luxe</td><td>GSC activation readiness: per-property verify https://www.carrgo.co.uk/ + https://tabacluxe.lu/, auto baseline 28v28+90v90, separate opportunity registers, daily/weekly/fortnightly/monthly monitoring (existing collector, no duplicate)</td>
+<td>Verifier</td><td>⚪ Background</td>
+<td>📝 Waiting your approval</td><td>—</td></tr><tr data-brand="carrgo" data-status="proposed" data-pri="P6">
+<td><b>SEO-052@carrgo</b></td><td>Carrgo</td><td>Master Directive Phases1-12 governing register: phase/bot/cron mapping, duplicates, dependencies, 30d plan, approval queue</td>
+<td>Verifier</td><td>⚪ Background</td>
+<td>📝 Waiting your approval</td><td>—</td></tr><tr data-brand="tabac-luxe" data-status="proposed" data-pri="P6">
+<td><b>SEO-052@tabac-luxe</b></td><td>Tabac Luxe</td><td>Master Directive Phases1-12 governing register: phase/bot/cron mapping, duplicates, dependencies, 30d plan, approval queue</td>
+<td>Verifier</td><td>⚪ Background</td>
+<td>📝 Waiting your approval</td><td>—</td></tr><tr data-brand="carrgo" data-status="monitoring" data-pri="P3">
+<td><b>SEO-053@carrgo</b></td><td>Carrgo</td><td>Evidence-to-Results execution: 9-stage chain, commercial-intent reporting, AI observation, weekly site+shared reports (browser GSC only)</td>
+<td>Verifier</td><td>🔵 Planned</td>
+<td>👀 Watching</td><td>—</td></tr><tr data-brand="tabac-luxe" data-status="monitoring" data-pri="P3">
+<td><b>SEO-053@tabac-luxe</b></td><td>Tabac Luxe</td><td>Evidence-to-Results execution: 9-stage chain, commercial-intent reporting, AI observation, weekly site+shared reports (browser GSC only)</td>
+<td>Verifier</td><td>🔵 Planned</td>
+<td>👀 Watching</td><td>—</td></tr><tr data-brand="carrgo" data-status="proposed" data-pri="P6">
+<td><b>SEO-054@carrgo</b></td><td>Carrgo</td><td>Independent Outcome Audit: stage8/9 mandatory verification, owner cannot approve own outcome, outcome enum, permanent baseline/measurements</td>
+<td>Verifier</td><td>⚪ Background</td>
+<td>📝 Waiting your approval</td><td>—</td></tr><tr data-brand="tabac-luxe" data-status="proposed" data-pri="P6">
+<td><b>SEO-054@tabac-luxe</b></td><td>Tabac Luxe</td><td>Independent Outcome Audit: stage8/9 mandatory verification, owner cannot approve own outcome, outcome enum, permanent baseline/measurements</td>
+<td>Verifier</td><td>⚪ Background</td>
+<td>📝 Waiting your approval</td><td>—</td></tr></table></div></section>
+
+<section class="page" id="rankings"><h2>📈 Rankings — real Google numbers</h2>
+<div class="grid"><div class="card"><h3>Tabac Luxe by country (clicks / shown)</h3><table><tr><th>Country</th><th>Clicks</th><th>Shown</th></tr><tr><td>Luxembourg</td><td>134</td><td>2,991</td></tr><tr><td>Belgium</td><td>76</td><td>3,002</td></tr><tr><td>Germany</td><td>43</td><td>1,015</td></tr><tr><td>France</td><td>30</td><td>3,013</td></tr><tr><td>Netherlands</td><td>10</td><td>502</td></tr><tr><td>United Kingdom</td><td>4</td><td>248</td></tr></table></div>
+<div class="card"><h3>Carrgo by country (clicks / shown)</h3><table><tr><th>Country</th><th>Clicks</th><th>Shown</th></tr><tr><td>United Kingdom</td><td>108</td><td>23,917</td></tr><tr><td>United States</td><td>15</td><td>4,085</td></tr><tr><td>Ireland</td><td>6</td><td>1,055</td></tr><tr><td>Germany</td><td>3</td><td>1,010</td></tr><tr><td>France</td><td>2</td><td>1,021</td></tr><tr><td>Netherlands</td><td>1</td><td>505</td></tr></table></div></div>
+<div class="card"><h3>Honest ranking picture</h3><ul>
+<li>Tracked Tabac keywords at #1: <b>0 of 20</b> in spot checks (25 Dec). No #1 claimed.</li>
+<li>Tabac average position 11 and improving (was 11.9 on 21 Dec). Clicks 274 → 334.</li>
+<li>Carrgo average position 32.9 — page 3–4. That is why clicks are low despite 38k showings.</li>
+<li>AI answers citing us: not yet measured properly (due by 31 Dec). Independent citations: 0.</li>
+<li>Only Google Search Console country data counts as proof. Spot checks are labelled as spot checks.</li></ul></div>
+<div class="card"><h3>Targets</h3><div class="bar-row"><span>Tabac clicks → Feb</span><div class="bar"><i style="width:33%"></i></div><b>334</b><small>28-day clicks, target 1,000 by 28 Feb 2027</small></div>
+<div class="bar-row"><span>Carrgo clicks → Feb</span><div class="bar"><i style="width:30%"></i></div><b>164</b><small>28-day clicks, target 550 by 28 Feb 2027</small></div>
+<p class="meta">Judged on clicks, position and enquiries over 30/60/90 days — not on how busy the bots look.</p></div></section>
+
+<section class="page" id="competitors"><h2>🥊 Competitors — what they did, what we do</h2>
+<div class="grid">
+<div class="card"><h3>DFS.lu (Tabac rival)</h3><p>🟢 No meaningful change 25 Dec. Still showing December prices; ours show January 2027 prices clearly labelled.</p><p class="meta">Checked daily Mon–Fri. Next big check 1–3 Jan when new prices start.</p></div>
+<div class="card"><h3>cigprices.com</h3><p>🟡 Published the official 2027 tax explanation first. We matched it 24 Dec with the official source link on our price pages.</p></div>
+<div class="card"><h3>europevoyage / others</h3><p>🟡 Hold #1 for several French price searches. Our own articles hold #1 for 5 searches, but the main site does not yet — that is the fight.</p></div>
+<div class="card"><h3>Carrgo rivals</h3><p>🟡 Freight rivals rank for commercial searches Carrgo misses. Baseline checks for 5 named rivals still to finish; no invented rival numbers shown here.</p>
+<p class="meta">Maersk notice verified 25 Dec: empty-container returns closed at London Gateway, Tilbury, Southampton — Carrgo content updated with that fact.</p></div>
+</div></section>
+
+<section class="page" id="approvals"><h2>✋ Waiting for your approval (24)</h2>
+<div class="card"><h3>Decisions only you can make</h3><ul>
+<li><b>Link pace:</b> expert says drop the compulsory 3 links/day for quality-only. Your rule since 20 Dec is 3/day. Which stays?</li>
+<li><b>Tabac human checker:</b> name the person who checks Tabac changes before publishing.</li>
+<li><b>Free tools:</b> approve Ahrefs Free, Bing Webmaster, PageSpeed baseline?</li>
+<li><b>Substack sign-in:</b> needed to fix the wrong opening-hours claim.</li></ul></div>
+<div class="card"><table><tr><th>ID</th><th>Business</th><th>Job</th><th>Priority</th><th>Status</th></tr><tr><td><b>SEO-004</b></td><td>Tabac Luxe</td><td>6 hreflang reciprocal errors (Ahrefs) - user said leave for now 20 Dec</td>
+<td>🟠 Important</td><td>⛔ Blocked</td></tr><tr><td><b>SEO-008</b></td><td>Carrgo</td><td>Ahrefs recrawl verify score after 20 Dec error fixes (sitemap 117)</td>
+<td>🟠 Important</td><td>⛔ Blocked</td></tr><tr><td><b>SEO-020@carrgo</b></td><td>Carrgo</td><td>Keyword ownership maps: verify Tier2 seeds with GSC/SERP, expand toward 100-200/site, cannibalisation register</td>
+<td>🔵 Planned</td><td>⛔ Blocked</td></tr><tr><td><b>SEO-020@tabac-luxe</b></td><td>Tabac Luxe</td><td>Keyword ownership maps: verify Tier2 seeds with GSC/SERP, expand toward 100-200/site, cannibalisation register</td>
+<td>🔵 Planned</td><td>⛔ Blocked</td></tr><tr><td><b>SEO-041</b></td><td>Carrgo</td><td>GSC Master Intelligence: daily/weekly/monthly collector+analyser+reports, baseline 28v28+90v90 on API access</td>
+<td>🔵 Planned</td><td>📝 Waiting your approval</td></tr><tr><td><b>SEO-042</b></td><td>Tabac Luxe</td><td>GSC Master Intelligence Tabac parity: country FR/BE/NL/DE/GB/PL/LU daily/weekly/monthly, baseline on API access</td>
+<td>🔵 Planned</td><td>📝 Waiting your approval</td></tr><tr><td><b>SEO-043</b></td><td>Carrgo</td><td>Position-#1 programme Carrgo: weighted scoring register, baseline 28v28+90v90 decision report, GA4/enquiries evidence stack</td>
+<td>🔵 Planned</td><td>📝 Waiting your approval</td></tr><tr><td><b>SEO-044</b></td><td>Tabac Luxe</td><td>Position-#1 programme Tabac parity: weighted scoring register FR/BE/DE/NL/GB/PL/LU, baseline decision report, GA4 evidence stack</td>
+<td>🔵 Planned</td><td>📝 Waiting your approval</td></tr><tr><td><b>SEO-045@carrgo</b></td><td>Carrgo</td><td>Flag improvements dashboard+chat rule: audit flags P1-P3 both sites, same-run flagging, stale-flag removal</td>
+<td>⚪ Background</td><td>📝 Waiting your approval</td></tr><tr><td><b>SEO-045@tabac-luxe</b></td><td>Tabac Luxe</td><td>Flag improvements dashboard+chat rule: audit flags P1-P3 both sites, same-run flagging, stale-flag removal</td>
+<td>⚪ Background</td><td>📝 Waiting your approval</td></tr><tr><td><b>SEO-047@carrgo</b></td><td>Carrgo</td><td>SEO Intelligence Defect Detection Control Centre permanent: registers, daily completeness score, competitor depth, anti-failure, flags top dashboard+chat</td>
+<td>⚪ Later</td><td>📝 Waiting your approval</td></tr><tr><td><b>SEO-047@tabac-luxe</b></td><td>Tabac Luxe</td><td>SEO Intelligence Defect Detection Control Centre permanent: registers, daily completeness score, competitor depth, anti-failure, flags top dashboard+chat</td>
+<td>⚪ Later</td><td>📝 Waiting your approval</td></tr><tr><td><b>SEO-048@carrgo</b></td><td>Carrgo</td><td>7 intelligence systems + red alerts + Sunday self-improve permanent: blind-spot, competitor change, forecast, cannibalisation, conversion, independent QA, opportunity-to-results; no new general bots</td>
+<td>🔵 Planned</td><td>📝 Waiting your approval</td></tr><tr><td><b>SEO-048@tabac-luxe</b></td><td>Tabac Luxe</td><td>7 intelligence systems + red alerts + Sunday self-improve permanent: blind-spot, competitor change, forecast, cannibalisation, conversion, independent QA, opportunity-to-results; no new general bots</td>
+<td>🔵 Planned</td><td>📝 Waiting your approval</td></tr><tr><td><b>SEO-049@carrgo</b></td><td>Carrgo</td><td>Operational stability &amp; continuous assurance + Sunday reliability report</td>
+<td>⚪ Background</td><td>📝 Waiting your approval</td></tr><tr><td><b>SEO-049@tabac-luxe</b></td><td>Tabac Luxe</td><td>Operational stability &amp; continuous assurance + Sunday reliability report</td>
+<td>⚪ Background</td><td>📝 Waiting your approval</td></tr><tr><td><b>SEO-050@carrgo</b></td><td>Carrgo</td><td>14-day KPI targets 23Dec-6Jan + 7Jan evidence review (discoveries not task count)</td>
+<td>⚪ Background</td><td>📝 Waiting your approval</td></tr><tr><td><b>SEO-050@tabac-luxe</b></td><td>Tabac Luxe</td><td>14-day KPI targets 23Dec-6Jan + 7Jan evidence review (discoveries not task count)</td>
+<td>⚪ Background</td><td>📝 Waiting your approval</td></tr><tr><td><b>SEO-051@carrgo</b></td><td>Carrgo</td><td>GSC activation readiness: per-property verify https://www.carrgo.co.uk/ + https://tabacluxe.lu/, auto baseline 28v28+90v90, separate opportunity registers, daily/weekly/fortnightly/monthly monitoring (existing collector, no duplicate)</td>
+<td>⚪ Background</td><td>📝 Waiting your approval</td></tr><tr><td><b>SEO-051@tabac-luxe</b></td><td>Tabac Luxe</td><td>GSC activation readiness: per-property verify https://www.carrgo.co.uk/ + https://tabacluxe.lu/, auto baseline 28v28+90v90, separate opportunity registers, daily/weekly/fortnightly/monthly monitoring (existing collector, no duplicate)</td>
+<td>⚪ Background</td><td>📝 Waiting your approval</td></tr><tr><td><b>SEO-052@carrgo</b></td><td>Carrgo</td><td>Master Directive Phases1-12 governing register: phase/bot/cron mapping, duplicates, dependencies, 30d plan, approval queue</td>
+<td>⚪ Background</td><td>📝 Waiting your approval</td></tr><tr><td><b>SEO-052@tabac-luxe</b></td><td>Tabac Luxe</td><td>Master Directive Phases1-12 governing register: phase/bot/cron mapping, duplicates, dependencies, 30d plan, approval queue</td>
+<td>⚪ Background</td><td>📝 Waiting your approval</td></tr><tr><td><b>SEO-054@carrgo</b></td><td>Carrgo</td><td>Independent Outcome Audit: stage8/9 mandatory verification, owner cannot approve own outcome, outcome enum, permanent baseline/measurements</td>
+<td>⚪ Background</td><td>📝 Waiting your approval</td></tr><tr><td><b>SEO-054@tabac-luxe</b></td><td>Tabac Luxe</td><td>Independent Outcome Audit: stage8/9 mandatory verification, owner cannot approve own outcome, outcome enum, permanent baseline/measurements</td>
+<td>⚪ Background</td><td>📝 Waiting your approval</td></tr></table></div></section>
+
+<section class="page" id="alerts"><h2>🚨 Alerts — warnings first (20 open)</h2><div class="card alert"><h3>🔴 P1 · tabac-luxe · SEO-039</h3>
+<p>OPEN 25Dec Substack BLOCKED sign-in + Tabac opening-hours defect uncorrected on Substack (hours must not be claimed pre-opening; site opening targeted Feb 2027, in-store only)</p><p class="meta"><b>Why it matters:</b> accuracy/compliance P1: false opening-hours claim pre-opening; citation channel blocked</p>
+<p class="meta"><b>What we need from you:</b> user sign-in to Substack in browser (takeover/secure, no password in chat), then exact approval to remove/correct the hours claim; flag != publish</p></div><div class="card alert"><h3>🟡 P2 · tabac-luxe · SEO-040</h3>
+<p>OPEN 25Dec FR 2027 title 67 chars (&gt;60) on https://tabacluxe.lu/fr/prix-cigarette-luxembourg-2027/ : &#x27;Hausse prix cigarette Luxembourg 2027 : accise +0,30 € | Tabac Luxe&#x27; - only title_long left after meta trim</p><p class="meta"><b>Why it matters:</b> SERP title truncation CTR on FR 2027 money page</p>
+<p class="meta"><b>What we need from you:</b> exact approval for one title trim on that URL only, keeping 2027/accise +0,30 € meaning; do not publish without it</p></div><div class="card alert"><h3>🔴 P1 · tabac-luxe · SEO-009</h3>
+<p>24Dec Tabac Winston link on Carrgo ukportwatch WordPress property, cross-brand like Carrgo Weebly case</p><p class="meta"><b>Why it matters:</b> brand separation/proof integrity; Tabac clean 2/3 +1 cross-brand</p>
+<p class="meta"><b>What we need from you:</b> needs exact approval: delete + Tabac-property make-up, or leave</p></div><div class="card alert"><h3>🔴 P1 · carrgo · SEO-034/035</h3>
+<p>16Dec congestion edition removed from sitemap 25Dec + dated-not-live labelling fixed; remaining: JS-only quote/contact form static fallback (Unverified 25Dec)</p><p class="meta"><b>Why it matters:</b> trust/conversion</p>
+<p class="meta"><b>What we need from you:</b> approve noindex/canonical + static form fallback package</p></div><div class="card alert"><h3>🟡 P2 · carrgo · SEO-032/034</h3>
+<p>News/press/methodology no quote link, blog isolation, schema gaps Organization42 Breadcrumb32</p><p class="meta"><b>Why it matters:</b> authority to enquiry</p>
+<p class="meta"><b>What we need from you:</b> approve internal-link/schema package</p></div><div class="card alert"><h3>🟡 P2 · both · SEO-045</h3>
+<p>Weekly bot knowledge update Fridays16:30 + own free public net access wired all 14; dashboard show version/date</p><p class="meta"><b>Why it matters:</b> bot quality</p>
+<p class="meta"><b>What we need from you:</b> none internal; parent saverefresh dashboard</p></div><div class="card alert"><h3>🔴 P1 · both · SEO-041/042</h3>
+<p>GSC data via BROWSER Search Console only (user 23Dec Stop to API/service-account/Ryze); latest manual 28d late 24Dec Tabac 334/11972/2.8%/11.0 Carrgo 164/38370/0.4%/32.9 - daily API collector NOT run, do not retry API route</p><p class="meta"><b>Why it matters:</b> measurement truth, no wasted API work</p>
+<p class="meta"><b>What we need from you:</b> none - browser read only in scheduled GSC slot; no API key needed</p></div><div class="card alert"><h3>🔴 P1 · both · SEO-039/031</h3>
+<p>OPEN Independent citations still 0 both sites (own dataset updates are not independent citations); Zenodo/Kaggle/HF updated 25Dec, Substack blocked = separate P1 flag</p><p class="meta"><b>Why it matters:</b> </p>
+<p class="meta"><b>What we need from you:</b> no Zenodo password action now (superseded); exact approval per any further channel/outreach; Substack sign-in see P1 flag</p></div><div class="card alert"><h3>🟡 P2 · tabac-luxe · SEO-040</h3>
+<p>Tabac CTR 2.8% pos11.0 (28d late 24Dec, was 2.7%/11.9 21Dec); striking-distance prix cigarette pos8.0, Elixyr 167imp/1click (21Dec detail); CTR package score82, meta part done 25Dec</p><p class="meta"><b>Why it matters:</b> </p>
+<p class="meta"><b>What we need from you:</b> GSC export + publish approval</p></div><div class="card alert"><h3>🟡 P2 · tabac-luxe · SEO-040</h3>
+<p>294 pages missing hreflang (not 6-error hold), 111 thin parked cigars, 11 pages 1 inlink, /index.html links x294</p><p class="meta"><b>Why it matters:</b> </p>
+<p class="meta"><b>What we need from you:</b> fold into next large release; hreflang 6 still user-hold</p></div><div class="card alert"><h3>🟡 P2 · tabac-luxe · SEO-036</h3>
+<p>No premises/address/reviews/GBP caps confidence ≤85; Merchant validations not passed</p><p class="meta"><b>Why it matters:</b> </p>
+<p class="meta"><b>What we need from you:</b> user: premises decision</p></div><div class="card alert"><h3>🟡 P2 · carrgo · SEO-006/043</h3>
+<p>Carrgo CTR 0.4% pos32.9 (28d late 24Dec, was 0.5%/32.8 21Dec), homepage pos41 (21Dec); congestion queries pos6.9/7.6 best #1 candidates</p><p class="meta"><b>Why it matters:</b> </p>
+<p class="meta"><b>What we need from you:</b> publish approval per package</p></div><div class="card alert"><h3>🟡 P2 · carrgo · SEO-034/035</h3>
+<p>Approval queue unpublished: SPV/customs box, tracker methodology, citation block, bridges sections, logistics expansion scope</p><p class="meta"><b>Why it matters:</b> </p>
+<p class="meta"><b>What we need from you:</b> user exact approval each</p></div><div class="card alert"><h3>🟡 P2 · carrgo · SEO-008</h3>
+<p>Registered-office address unconfirmed (66 Paul St only live), canonical/IndexNow re-verify, Ahrefs recrawl blocked</p><p class="meta"><b>Why it matters:</b> </p>
+<p class="meta"><b>What we need from you:</b> user confirm address</p></div><div class="card alert"><h3>🟡 P2 · carrgo · SEO-029</h3>
+<p>Enquiry proof gap: GA4 12 leads/13 submits unreconciled, qualified unknown; weekly enquiries user-stated no access</p><p class="meta"><b>Why it matters:</b> </p>
+<p class="meta"><b>What we need from you:</b> user weekly count/CRM export</p></div><div class="card alert"><h3>🟡 P2 · tabac-luxe · SEO-038/040</h3>
+<p>DFS residual only: per-row product images (DFS 187 imaged variants vs Tabac 173-row table no images). DONE 23Dec: full 173 table EN/FR/DE/NL/PL/GBP, search/brand filter/sort/per-20, Dec2026+Jan2027 columns, cheapest highlight (722087d); GBP intro £47.73 + NL Davidoff €8.20/Dunhill €9.10 fixed live (44450df). Address/hours gap = premises flag SEO-036, not this flag.</p><p class="meta"><b>Why it matters:</b> </p>
+<p class="meta"><b>What we need from you:</b> approve own-image sourcing/licence check + image column package (never copy DFS images)</p></div><div class="card alert"><h3>🟡 P2 · tabac-luxe · SEO-040</h3>
+<p>EN cigarette cannibalisation: main vs -2027 vs -gbp vs carton pages; main title no year/price/brand</p><p class="meta"><b>Why it matters:</b> </p>
+<p class="meta"><b>What we need from you:</b> approve merge/canonical + CTR title after 1Jan</p></div><div class="card alert"><h3>🟡 P2 · tabac-luxe · SEO-046/038</h3>
+<p>DFS+competitor monitor WIRED daily Mon-Fri (SEO-046): 07:30 diff / 13:30 analyse+prepare / 17:30 flag+approval in existing crons, no duplicate; diff prices/content/title vs snapshot+Tabac page, flag top dashboard+chat, publish only exact approval then straight away; 1-3Jan shelf-price verification diff (Dec base validated: Austin 4x50 €54 DFS = our Dec base)</p><p class="meta"><b>Why it matters:</b> </p>
+<p class="meta"><b>What we need from you:</b> none internal to monitor/prepare; publish each fix needs exact user approval</p></div><div class="card alert"><h3>🟡 P3 · both · SEO-010/020</h3>
+<p>DA/DR, AI-citation, Carrgo indexing baselines uncaptured — red if not by 31Dec</p><p class="meta"><b>Why it matters:</b> </p>
+<p class="meta"><b>What we need from you:</b> none, bots capture</p></div><div class="card alert"><h3>🟡 P3 · both · SEO-009</h3>
+<p>Carrgo links used Tabac-branded Weebly host 21-23Dec — need Carrgo-only property</p><p class="meta"><b>Why it matters:</b> </p>
+<p class="meta"><b>What we need from you:</b> create property rbuilder80</p></div></section>
+
+<section class="page" id="reports"><h2>🗞️ Reports</h2>
+<div class="card"><h3>Today — Fri 25 Dec 2026</h3><ul>
+<li>✅ Links proven: Tabac 3/3, Carrgo 3/3.</li>
+<li>✅ Page checks clean: Tabac 644/644, Carrgo 122/122.</li>
+<li>✅ Meta descriptions trimmed live both sites; JPS price fixed; Marlboro carton saving corrected €55 → €60.</li>
+<li>✅ Carrgo Christmas terminal closures + Maersk empty-return warning published; congestion scores honestly labelled estimates until 28 Dec vessel data.</li>
+<li>✅ Datasets updated: Zenodo, Kaggle, Hugging Face (both sites).</li>
+<li>⛔ Substack blocked on sign-in; wrong Tabac hours still live there.</li>
+<li>✅ RAM problem solved — Hermes brain live. Split GitHub tokens tested, old token deleted.</li>
+<li>🟡 Paperclip blocked by safety check, not bypassed.</li></ul></div>
+<div class="card"><h3>Coming next</h3><ul>
+<li>Mon 28 Dec: vessel data refresh, Carrgo dataset edition 2, ranking check, links resume.</li>
+<li>31 Dec: monthly pass/fail vs targets + AI citation measurement due.</li>
+<li>1 Jan 2027: new Tabac prices take effect — shelf-price re-check 1–3 Jan.</li>
+<li>28 Feb 2027: final bot-team judgement — results decide, not activity.</li></ul></div>
+<div class="card"><h3>Money &amp; safety</h3><p>£0 extra per month. No paid tools. Tokens split per business, expire 24 Jan 2027. No secrets in this page.</p></div>
+</section>
+<p class="meta">Built 25 Dec 2026 14:31 UTC from the single job list. Old dashboards replaced; data kept.</p>
+</main></div>
+<script>
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('#nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+ document.querySelectorAll('section.page').forEach(s=>s.classList.remove('active'));
+ document.getElementById(b.dataset.p).classList.add('active');window.scrollTo(0,0);});
+function filterTasks(){const q=document.getElementById('q').value.toLowerCase(),fb=document.getElementById('fb').value,fs=document.getElementById('fs').value;
+ document.querySelectorAll('#taskTable tr[data-brand]').forEach(r=>{
+  r.style.display=(!fb||r.dataset.brand===fb)&&(!fs||r.dataset.status===fs)&&r.textContent.toLowerCase().includes(q)?'':'none';});}
+</script></body></html>

@@ -1,6 +1,6 @@
 {
-  "builtAt": "Fri, 25 Dec 2026 22:53:22 UTC",
-  "syncedAt": "2026-12-25T22:53:21.427Z",
+  "builtAt": "Fri, 25 Dec 2026 23:05:16 UTC",
+  "syncedAt": "2026-12-25T23:05:16.204Z",
   "ledgerHash": "a7e0877cd013668f3e407085c9d78366e324352a2f13f5589d7ed8a5eb79ed7a",
   "tasks": 82,
   "tabac": 46,
@@ -130,7 +130,7 @@
   "rolesIncludingChippy": 15,
   "openFlags": 13,
   "blocked": 4,
-  "awaitingApproval": 4,
+  "awaitingApproval": 0,
   "appliedDecisionIds": [
     "dec-my3411sw-tpxjqkw",
     "dec-my341nx3-ik8un6y",
@@ -211,6 +211,14 @@
     "ok": true,
     "frozen": false
   },
+  "dataFreshness": {
+    "gsc": "browser-only (owner rule, no API); last read 24 Dec 2026, 28 days; not live",
+    "ga4": "summary import 22 Dec 2026 (24 Nov-21 Dec), not live; Carrgo 12 leads vs 13 form submits unreconciled; qualified enquiries unknown",
+    "hubspot": "unverified / not tested",
+    "bing": "manual check 21 Dec 2026, not live; Tabac 55 clicks/575 shown (30d), Carrgo 0/59, canonical/sitemap host mismatch noted",
+    "independentCitations": 0,
+    "independentCitationsNote": "0 on both sites; own dataset posts do not count"
+  },
   "gsc": {
     "tabac": {
       "clicks": 334,
@@ -229,10 +237,10 @@
   },
   "paperclip": {
     "upstream": {
-      "live": false,
-      "mode": null,
-      "exposure": null,
-      "backup": null
+      "live": true,
+      "mode": "authenticated",
+      "exposure": "private",
+      "backup": "ok"
     },
     "safe": {
       "live": true
@@ -250,7 +258,7 @@
       "note": "derived from ledger; Paperclip snapshot may lag after restart"
     },
     "loaded": "rankings, tasks, targets to 28 Feb 2027, rules — both companies",
-    "checkedAt": "2026-12-25T22:53:21.427Z"
+    "checkedAt": "2026-12-25T23:05:16.204Z"
   },
   "sync": {
     "read": "page polls state.json every 60s (reachable from phone)",

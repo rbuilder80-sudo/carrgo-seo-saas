@@ -1,6 +1,6 @@
 {
-  "builtAt": "Fri, 25 Dec 2026 23:34:27 UTC",
-  "syncedAt": "2026-12-25T23:34:26.596Z",
+  "builtAt": "Fri, 25 Dec 2026 23:36:33 UTC",
+  "syncedAt": "2026-12-25T23:36:32.775Z",
   "ledgerHash": "5bc77a475aa4c0b124e5dfbab7dc7f5cffb2b785997d0332c77e0d43c3581bd6",
   "tasks": 84,
   "tabac": 47,
@@ -264,7 +264,7 @@
       "note": "derived from ledger; Paperclip snapshot may lag after restart"
     },
     "loaded": "rankings, tasks, targets to 28 Feb 2027, rules — both companies",
-    "checkedAt": "2026-12-25T23:34:26.596Z"
+    "checkedAt": "2026-12-25T23:36:32.775Z"
   },
   "sync": {
     "read": "page polls state.json every 60s (reachable from phone)",

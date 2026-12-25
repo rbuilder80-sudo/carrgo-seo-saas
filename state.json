@@ -1,25 +1,33 @@
 {
-  "builtAt": "Fri, 25 Dec 2026 23:36:33 UTC",
-  "syncedAt": "2026-12-25T23:36:32.775Z",
-  "ledgerHash": "5bc77a475aa4c0b124e5dfbab7dc7f5cffb2b785997d0332c77e0d43c3581bd6",
-  "tasks": 84,
-  "tabac": 47,
-  "carrgo": 37,
+  "builtAt": "Fri, 25 Dec 2026 23:49:26 UTC",
+  "syncedAt": "2026-12-25T23:49:26.202Z",
+  "ledgerHash": "29e1b32324482b3d88f6bbfc0aae6e4f7b23a1733e42d0f20bf2e30c1869d133",
+  "tasks": 107,
+  "tabac": 58,
+  "carrgo": 49,
   "byStatus": {
     "verified": 9,
     "blocked": 4,
-    "approved": 71
+    "approved": 71,
+    "awaiting-approval": 23
   },
   "byPriority": {
-    "P0": 10,
-    "P1": 11,
+    "P0": 11,
+    "P1": 17,
     "P5": 15,
-    "P3": 19,
+    "P3": 32,
     "P6": 25,
-    "P2": 2,
+    "P2": 5,
     "P4": 2
   },
   "bots": [
+    {
+      "role": "keyword",
+      "tasks": 23,
+      "awaiting": 11,
+      "blocked": 0,
+      "verified": 0
+    },
     {
       "role": "verifier",
       "tasks": 19,
@@ -29,15 +37,8 @@
     },
     {
       "role": "research",
-      "tasks": 13,
-      "awaiting": 0,
-      "blocked": 0,
-      "verified": 0
-    },
-    {
-      "role": "keyword",
-      "tasks": 12,
-      "awaiting": 0,
+      "tasks": 14,
+      "awaiting": 1,
       "blocked": 0,
       "verified": 0
     },
@@ -49,25 +50,46 @@
       "verified": 0
     },
     {
-      "role": "competitor-weakness",
-      "tasks": 6,
-      "awaiting": 0,
-      "blocked": 0,
-      "verified": 2
-    },
-    {
       "role": "technical",
-      "tasks": 5,
-      "awaiting": 0,
+      "tasks": 7,
+      "awaiting": 2,
       "blocked": 1,
       "verified": 1
     },
     {
-      "role": "compliance",
-      "tasks": 3,
-      "awaiting": 0,
+      "role": "competitor-weakness",
+      "tasks": 7,
+      "awaiting": 1,
       "blocked": 0,
       "verified": 2
+    },
+    {
+      "role": "keyword-ownership",
+      "tasks": 5,
+      "awaiting": 2,
+      "blocked": 2,
+      "verified": 0
+    },
+    {
+      "role": "compliance",
+      "tasks": 4,
+      "awaiting": 1,
+      "blocked": 0,
+      "verified": 2
+    },
+    {
+      "role": "content",
+      "tasks": 4,
+      "awaiting": 2,
+      "blocked": 0,
+      "verified": 2
+    },
+    {
+      "role": "link",
+      "tasks": 4,
+      "awaiting": 2,
+      "blocked": 0,
+      "verified": 0
     },
     {
       "role": "serp-domination",
@@ -77,23 +99,9 @@
       "verified": 2
     },
     {
-      "role": "keyword-ownership",
+      "role": "conversion",
       "tasks": 3,
-      "awaiting": 0,
-      "blocked": 2,
-      "verified": 0
-    },
-    {
-      "role": "content",
-      "tasks": 2,
-      "awaiting": 0,
-      "blocked": 0,
-      "verified": 2
-    },
-    {
-      "role": "link",
-      "tasks": 2,
-      "awaiting": 0,
+      "awaiting": 1,
       "blocked": 0,
       "verified": 0
     },
@@ -112,13 +120,6 @@
       "verified": 0
     },
     {
-      "role": "conversion",
-      "tasks": 2,
-      "awaiting": 0,
-      "blocked": 0,
-      "verified": 0
-    },
-    {
       "role": "crawler",
       "tasks": 2,
       "awaiting": 0,
@@ -130,7 +131,7 @@
   "rolesIncludingChippy": 15,
   "openFlags": 13,
   "blocked": 4,
-  "awaitingApproval": 0,
+  "awaitingApproval": 23,
   "appliedDecisionIds": [
     "dec-my3411sw-tpxjqkw",
     "dec-my341nx3-ik8un6y",
@@ -212,6 +213,22 @@
     "decision": "D2",
     "basis": "owner instruction 25 Dec 2026 \"Fix this also\" on the unnamed-checker banner; owner exact approval per change is the check; naming does not auto-approve any task"
   },
+  "autonomous": {
+    "date": "2026-12-25",
+    "runAt": "2026-12-25T23:48:21.599Z",
+    "mode": "live",
+    "found": 44,
+    "actioned": 44,
+    "unactioned": 0,
+    "byAction": {
+      "matched-existing-flag-task": 16,
+      "matched-existing-specific-task": 13,
+      "updated-existing-auto-task": 14,
+      "held-owner-rule": 1
+    },
+    "exactApprovalReady": [],
+    "held": 7
+  },
   "decisionsApplied": 73,
   "reconciliation": {
     "ok": true,
@@ -256,15 +273,15 @@
     },
     "companies": {
       "tabac": {
-        "ledgerJobs": 47
+        "ledgerJobs": 58
       },
       "carrgo": {
-        "ledgerJobs": 37
+        "ledgerJobs": 49
       },
       "note": "derived from ledger; Paperclip snapshot may lag after restart"
     },
     "loaded": "rankings, tasks, targets to 28 Feb 2027, rules — both companies",
-    "checkedAt": "2026-12-25T23:36:32.775Z"
+    "checkedAt": "2026-12-25T23:49:26.202Z"
   },
   "sync": {
     "read": "page polls state.json every 60s (reachable from phone)",

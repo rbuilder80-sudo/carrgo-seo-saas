@@ -1,290 +1,263 @@
 {
- "builtAt": "Fri, 25 Dec 2026 22:19:32 UTC",
- "syncedAt": "2026-12-25T22:19:31.799Z",
- "ledgerHash": "4b92f3c1bd29fbbd3464ddd6978f3e7ccd6795941ad7f5f2825f7e6439fd74a2",
- "tasks": 78,
- "tabac": 44,
- "carrgo": 34,
- "byStatus": {
-  "verified": 9,
-  "blocked": 4,
-  "approved": 65
- },
- "byPriority": {
-  "P0": 4,
-  "P1": 11,
-  "P5": 15,
-  "P3": 19,
-  "P6": 25,
-  "P2": 2,
-  "P4": 2
- },
- "bots": [
-  {
-   "role": "verifier",
-   "tasks": 19,
-   "awaiting": 0,
-   "blocked": 1,
-   "verified": 0
+  "builtAt": "Fri, 25 Dec 2026 22:32:46 UTC",
+  "syncedAt": "2026-12-25T22:32:45.727Z",
+  "ledgerHash": "dabdc04ef55ddaf27fab6894804909a6a09a21417f9689503de102b2a186e06e",
+  "tasks": 80,
+  "tabac": 45,
+  "carrgo": 35,
+  "byStatus": {
+    "verified": 9,
+    "blocked": 4,
+    "approved": 67
   },
-  {
-   "role": "research",
-   "tasks": 13,
-   "awaiting": 0,
-   "blocked": 0,
-   "verified": 0
+  "byPriority": {
+    "P0": 6,
+    "P1": 11,
+    "P5": 15,
+    "P3": 19,
+    "P6": 25,
+    "P2": 2,
+    "P4": 2
   },
-  {
-   "role": "keyword",
-   "tasks": 12,
-   "awaiting": 0,
-   "blocked": 0,
-   "verified": 0
-  },
-  {
-   "role": "competitor-weakness",
-   "tasks": 6,
-   "awaiting": 0,
-   "blocked": 0,
-   "verified": 2
-  },
-  {
-   "role": "technical",
-   "tasks": 5,
-   "awaiting": 0,
-   "blocked": 1,
-   "verified": 1
-  },
-  {
-   "role": "compliance",
-   "tasks": 3,
-   "awaiting": 0,
-   "blocked": 0,
-   "verified": 2
-  },
-  {
-   "role": "serp-domination",
-   "tasks": 3,
-   "awaiting": 0,
-   "blocked": 0,
-   "verified": 2
-  },
-  {
-   "role": "keyword-ownership",
-   "tasks": 3,
-   "awaiting": 0,
-   "blocked": 2,
-   "verified": 0
-  },
-  {
-   "role": "content",
-   "tasks": 2,
-   "awaiting": 0,
-   "blocked": 0,
-   "verified": 2
-  },
-  {
-   "role": "link",
-   "tasks": 2,
-   "awaiting": 0,
-   "blocked": 0,
-   "verified": 0
-  },
-  {
-   "role": "chippy",
-   "tasks": 2,
-   "awaiting": 0,
-   "blocked": 0,
-   "verified": 0
-  },
-  {
-   "role": "ranking-recovery",
-   "tasks": 2,
-   "awaiting": 0,
-   "blocked": 0,
-   "verified": 0
-  },
-  {
-   "role": "experiment-intelligence",
-   "tasks": 2,
-   "awaiting": 0,
-   "blocked": 0,
-   "verified": 0
-  },
-  {
-   "role": "conversion",
-   "tasks": 2,
-   "awaiting": 0,
-   "blocked": 0,
-   "verified": 0
-  },
-  {
-   "role": "crawler",
-   "tasks": 2,
-   "awaiting": 0,
-   "blocked": 0,
-   "verified": 0
-  }
- ],
- "botCount": 15,
- "openFlags": 15,
- "blocked": 4,
- "awaitingApproval": 4,
- "appliedDecisionIds": [
-  "dec-my3411sw-tpxjqkw",
-  "dec-my341nx3-ik8un6y",
-  "dec-my34207t-qwozclx",
-  "dec-my3424io-hbwqnnz",
-  "dec-my3427ya-un52vgp",
-  "dec-my342ail-bmisox4",
-  "dec-my342dbj-29zb2ym",
-  "dec-my342gvr-3vfdg4e",
-  "dec-my342jb9-au8gifn",
-  "dec-my342lui-wmvhj44",
-  "dec-my342oo1-2ja2u2n",
-  "dec-my342qtt-y7x7fvu",
-  "dec-my342sqd-s7j7abc",
-  "dec-my342uus-b6kie3u",
-  "dec-my342weg-98cosh4",
-  "dec-my342y6b-ofilwkx",
-  "dec-my34307l-ddmj1vj",
-  "dec-my3431vq-8f5lf93",
-  "dec-my3433vq-5untq3f",
-  "dec-my3435vd-ei796y0",
-  "dec-my3437lh-9wtnrqi",
-  "dec-my3439iz-04wbg82",
-  "dec-my343bw8-s5mp4il",
-  "dec-my343kb6-9audw3c",
-  "dec-my343nm1-l02c6zt",
-  "dec-my343r1x-oqjd2q3",
-  "dec-my343w24-6tfavdv",
-  "dec-my343yfd-8v700rq",
-  "dec-my34415f-wwahxf2",
-  "dec-my34435x-wk1ky9b",
-  "dec-my344565-z3mu4sm",
-  "dec-my34472q-jw3rtqc",
-  "dec-my3448o4-f0yculz",
-  "dec-my344ak4-8n6kr3b",
-  "dec-my344c8k-qstpul0",
-  "dec-my344dt1-2mr4kia",
-  "dec-my344fac-ifte9qz",
-  "dec-my344gvb-528ahh5",
-  "dec-my344iyk-ddxzpir",
-  "dec-my344l9u-etvysgt",
-  "dec-my344o2u-q2hg7xf",
-  "dec-my344q0g-bwrjt86",
-  "dec-my344rwe-nv26c3t",
-  "dec-my344tx3-76kmmc0",
-  "dec-my344vkm-nail21i",
-  "dec-my344xms-89o1q4g",
-  "dec-my344z6t-qxj1e61",
-  "dec-my34519q-xdktwyf",
-  "dec-my3452r9-9whhl40",
-  "dec-my34547p-6edmn9a",
-  "dec-my3455qp-e6agnce",
-  "dec-my3457c4-qq7n65p",
-  "dec-my3459cc-5jlxppv",
-  "dec-my345b1i-pemd4ai",
-  "dec-my345csk-b9quymx",
-  "dec-my345eix-np6clg0",
-  "dec-my345g2t-qeth7mc",
-  "dec-my345i2q-i15cpn4",
-  "dec-my345jnw-wl5vv0t",
-  "dec-my345l5n-aypm0by",
-  "dec-my345mkn-g39uky6",
-  "dec-my345o55-vtuf6a1",
-  "dec-my345rmc-iol4r5g",
-  "dec-my345tdr-b4plud5",
-  "dec-my345vd1-xcm2zgc",
-  "dec-my345xsw-xg9f4bv",
-  "dec-my3460id-tl6vi4g",
-  "dec-my3462cr-0xxkv5v",
-  "dec-my346698-s0zp4ic",
-  "dec-my3467rt-zeta349",
-  "dec-my346ffc-ygs6qks",
-  "dec-my346hcj-r9ly8xk",
-  "dec-my346ipz-1rnf7db"
- ],
- "decisionsApplied": 73,
- "reconciliation": {
-  "ok": true,
-  "frozen": false
- },
- "gsc": {
-  "tabac": {
-   "clicks": 334,
-   "impressions": 11972,
-   "ctr": 2.8,
-   "position": 11,
-   "period": "28 days, read 24 Dec 2026"
-  },
-  "carrgo": {
-   "clicks": 164,
-   "impressions": 38370,
-   "ctr": 0.4,
-   "position": 32.9,
-   "period": "28 days, read 24 Dec 2026"
-  }
- },
- "paperclip": {
-  "upstream": {
-   "live": false,
-   "mode": null,
-   "exposure": null,
-   "backup": null
-  },
-  "safe": {
-   "live": false
-  },
-  "hermes": {
-   "live": false
-  },
-  "companies": {
-   "tabac": {
-    "issues": 41,
-    "todo": 33,
-    "done": 6,
-    "blocked": 2
-   },
-   "carrgo": {
-    "issues": 33,
-    "todo": 28,
-    "done": 3,
-    "blocked": 2
-   }
-  },
-  "loaded": "rankings, tasks, targets to 28 Feb 2027, rules \u2014 both companies",
-  "checkedAt": "2026-12-25T22:19:31.799Z"
- },
- "sync": {
-  "read": "page polls state.json every 60s (reachable from phone)",
-  "write": "auto: signed decision -> relay -> Chippy mailbox -> watcher applies; applied IDs return via this feed. No manual copy."
- },
- "everyPageDaily": {
-  "duty": "Paperclip bots check every sitemap page both sites daily incl weekends, 07:30 Europe/London from 26 Dec 2026",
-  "lastCrawl": {
-   "at": "2026-12-25T22:16:00",
-   "tabacChecked": 644,
-   "tabacTotal": 644,
-   "carrgoChecked": 122,
-   "carrgoTotal": 122
-  },
-  "onPage100": {
-   "checks": [
-    "meta title",
-    "meta description",
-    "H1",
-    "H2",
-    "H3",
-    "internal links"
-   ],
-   "target": "100% pages passing",
-   "percentPassing": "first measured 26 Dec 07:30 run \u2014 reported daily here, never estimated"
-  },
-  "ledgerTasks": [
-   "SEO-077",
-   "SEO-078"
+  "bots": [
+    {
+      "role": "verifier",
+      "tasks": 19,
+      "awaiting": 0,
+      "blocked": 1,
+      "verified": 0
+    },
+    {
+      "role": "research",
+      "tasks": 13,
+      "awaiting": 0,
+      "blocked": 0,
+      "verified": 0
+    },
+    {
+      "role": "keyword",
+      "tasks": 12,
+      "awaiting": 0,
+      "blocked": 0,
+      "verified": 0
+    },
+    {
+      "role": "competitor-weakness",
+      "tasks": 6,
+      "awaiting": 0,
+      "blocked": 0,
+      "verified": 2
+    },
+    {
+      "role": "technical",
+      "tasks": 5,
+      "awaiting": 0,
+      "blocked": 1,
+      "verified": 1
+    },
+    {
+      "role": "chippy",
+      "tasks": 4,
+      "awaiting": 0,
+      "blocked": 0,
+      "verified": 0
+    },
+    {
+      "role": "compliance",
+      "tasks": 3,
+      "awaiting": 0,
+      "blocked": 0,
+      "verified": 2
+    },
+    {
+      "role": "serp-domination",
+      "tasks": 3,
+      "awaiting": 0,
+      "blocked": 0,
+      "verified": 2
+    },
+    {
+      "role": "keyword-ownership",
+      "tasks": 3,
+      "awaiting": 0,
+      "blocked": 2,
+      "verified": 0
+    },
+    {
+      "role": "content",
+      "tasks": 2,
+      "awaiting": 0,
+      "blocked": 0,
+      "verified": 2
+    },
+    {
+      "role": "link",
+      "tasks": 2,
+      "awaiting": 0,
+      "blocked": 0,
+      "verified": 0
+    },
+    {
+      "role": "ranking-recovery",
+      "tasks": 2,
+      "awaiting": 0,
+      "blocked": 0,
+      "verified": 0
+    },
+    {
+      "role": "experiment-intelligence",
+      "tasks": 2,
+      "awaiting": 0,
+      "blocked": 0,
+      "verified": 0
+    },
+    {
+      "role": "conversion",
+      "tasks": 2,
+      "awaiting": 0,
+      "blocked": 0,
+      "verified": 0
+    },
+    {
+      "role": "crawler",
+      "tasks": 2,
+      "awaiting": 0,
+      "blocked": 0,
+      "verified": 0
+    }
   ],
-  "weekend": "check/fix-prep only, no links Sat/Sun"
- }
+  "botCount": 15,
+  "openFlags": 15,
+  "blocked": 4,
+  "awaitingApproval": 4,
+  "appliedDecisionIds": [
+    "dec-my3411sw-tpxjqkw",
+    "dec-my341nx3-ik8un6y",
+    "dec-my34207t-qwozclx",
+    "dec-my3424io-hbwqnnz",
+    "dec-my3427ya-un52vgp",
+    "dec-my342ail-bmisox4",
+    "dec-my342dbj-29zb2ym",
+    "dec-my342gvr-3vfdg4e",
+    "dec-my342jb9-au8gifn",
+    "dec-my342lui-wmvhj44",
+    "dec-my342oo1-2ja2u2n",
+    "dec-my342qtt-y7x7fvu",
+    "dec-my342sqd-s7j7abc",
+    "dec-my342uus-b6kie3u",
+    "dec-my342weg-98cosh4",
+    "dec-my342y6b-ofilwkx",
+    "dec-my34307l-ddmj1vj",
+    "dec-my3431vq-8f5lf93",
+    "dec-my3433vq-5untq3f",
+    "dec-my3435vd-ei796y0",
+    "dec-my3437lh-9wtnrqi",
+    "dec-my3439iz-04wbg82",
+    "dec-my343bw8-s5mp4il",
+    "dec-my343kb6-9audw3c",
+    "dec-my343nm1-l02c6zt",
+    "dec-my343r1x-oqjd2q3",
+    "dec-my343w24-6tfavdv",
+    "dec-my343yfd-8v700rq",
+    "dec-my34415f-wwahxf2",
+    "dec-my34435x-wk1ky9b",
+    "dec-my344565-z3mu4sm",
+    "dec-my34472q-jw3rtqc",
+    "dec-my3448o4-f0yculz",
+    "dec-my344ak4-8n6kr3b",
+    "dec-my344c8k-qstpul0",
+    "dec-my344dt1-2mr4kia",
+    "dec-my344fac-ifte9qz",
+    "dec-my344gvb-528ahh5",
+    "dec-my344iyk-ddxzpir",
+    "dec-my344l9u-etvysgt",
+    "dec-my344o2u-q2hg7xf",
+    "dec-my344q0g-bwrjt86",
+    "dec-my344rwe-nv26c3t",
+    "dec-my344tx3-76kmmc0",
+    "dec-my344vkm-nail21i",
+    "dec-my344xms-89o1q4g",
+    "dec-my344z6t-qxj1e61",
+    "dec-my34519q-xdktwyf",
+    "dec-my3452r9-9whhl40",
+    "dec-my34547p-6edmn9a",
+    "dec-my3455qp-e6agnce",
+    "dec-my3457c4-qq7n65p",
+    "dec-my3459cc-5jlxppv",
+    "dec-my345b1i-pemd4ai",
+    "dec-my345csk-b9quymx",
+    "dec-my345eix-np6clg0",
+    "dec-my345g2t-qeth7mc",
+    "dec-my345i2q-i15cpn4",
+    "dec-my345jnw-wl5vv0t",
+    "dec-my345l5n-aypm0by",
+    "dec-my345mkn-g39uky6",
+    "dec-my345o55-vtuf6a1",
+    "dec-my345rmc-iol4r5g",
+    "dec-my345tdr-b4plud5",
+    "dec-my345vd1-xcm2zgc",
+    "dec-my345xsw-xg9f4bv",
+    "dec-my3460id-tl6vi4g",
+    "dec-my3462cr-0xxkv5v",
+    "dec-my346698-s0zp4ic",
+    "dec-my3467rt-zeta349",
+    "dec-my346ffc-ygs6qks",
+    "dec-my346hcj-r9ly8xk",
+    "dec-my346ipz-1rnf7db"
+  ],
+  "decisionsApplied": 73,
+  "reconciliation": {
+    "ok": true,
+    "frozen": false
+  },
+  "gsc": {
+    "tabac": {
+      "clicks": 334,
+      "impressions": 11972,
+      "ctr": 2.8,
+      "position": 11,
+      "period": "28 days, read 24 Dec 2026"
+    },
+    "carrgo": {
+      "clicks": 164,
+      "impressions": 38370,
+      "ctr": 0.4,
+      "position": 32.9,
+      "period": "28 days, read 24 Dec 2026"
+    }
+  },
+  "paperclip": {
+    "upstream": {
+      "live": false,
+      "mode": null,
+      "exposure": null,
+      "backup": null
+    },
+    "safe": {
+      "live": false
+    },
+    "hermes": {
+      "live": false
+    },
+    "companies": {
+      "tabac": {
+        "issues": 41,
+        "todo": 33,
+        "done": 6,
+        "blocked": 2
+      },
+      "carrgo": {
+        "issues": 33,
+        "todo": 28,
+        "done": 3,
+        "blocked": 2
+      }
+    },
+    "loaded": "rankings, tasks, targets to 28 Feb 2027, rules — both companies",
+    "checkedAt": "2026-12-25T22:32:45.727Z"
+  },
+  "sync": {
+    "read": "page polls state.json every 60s (reachable from phone)",
+    "write": "auto: signed decision -> relay -> Chippy mailbox -> watcher applies; applied IDs return via this feed. No manual copy."
+  }
 }

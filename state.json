@@ -1,0 +1,29 @@
+{
+  "builtAt": "2026-12-25T14:27:04.821Z",
+  "tasks": 74,
+  "tabac": 41,
+  "carrgo": 33,
+  "bots": 14,
+  "openFlags": 20,
+  "blocked": 4,
+  "p0": 4,
+  "awaitingApproval": 24,
+  "reconciliationOk": true,
+  "nextAction": "Approve or reject: OPEN 25Dec Substack BLOCKED sign-in + Tabac opening-hours defect uncorrected on Substack (hours must not be claimed pre-opening; site opening targeted Feb 2027, in-store only)",
+  "gsc": {
+    "tabac": {
+      "clicks": 334,
+      "impressions": 11972,
+      "ctr": 2.8,
+      "position": 11,
+      "period": "28 days, read 24 Dec 2026"
+    },
+    "carrgo": {
+      "clicks": 164,
+      "impressions": 38370,
+      "ctr": 0.4,
+      "position": 32.9,
+      "period": "28 days, read 24 Dec 2026"
+    }
+  }
+}

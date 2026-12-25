@@ -1,17 +1,17 @@
 {
-  "builtAt": "Fri, 25 Dec 2026 23:27:53 UTC",
-  "syncedAt": "2026-12-25T23:27:52.368Z",
-  "ledgerHash": "f596381e2bae11fea8d355877148a23f03459de2757e9102f16ff9544dc37011",
-  "tasks": 82,
-  "tabac": 46,
-  "carrgo": 36,
+  "builtAt": "Fri, 25 Dec 2026 23:34:27 UTC",
+  "syncedAt": "2026-12-25T23:34:26.596Z",
+  "ledgerHash": "5bc77a475aa4c0b124e5dfbab7dc7f5cffb2b785997d0332c77e0d43c3581bd6",
+  "tasks": 84,
+  "tabac": 47,
+  "carrgo": 37,
   "byStatus": {
     "verified": 9,
     "blocked": 4,
-    "approved": 69
+    "approved": 71
   },
   "byPriority": {
-    "P0": 8,
+    "P0": 10,
     "P1": 11,
     "P5": 15,
     "P3": 19,
@@ -43,7 +43,7 @@
     },
     {
       "role": "chippy",
-      "tasks": 6,
+      "tasks": 8,
       "awaiting": 0,
       "blocked": 0,
       "verified": 0
@@ -256,15 +256,15 @@
     },
     "companies": {
       "tabac": {
-        "ledgerJobs": 46
+        "ledgerJobs": 47
       },
       "carrgo": {
-        "ledgerJobs": 36
+        "ledgerJobs": 37
       },
       "note": "derived from ledger; Paperclip snapshot may lag after restart"
     },
     "loaded": "rankings, tasks, targets to 28 Feb 2027, rules — both companies",
-    "checkedAt": "2026-12-25T23:27:52.368Z"
+    "checkedAt": "2026-12-25T23:34:26.596Z"
   },
   "sync": {
     "read": "page polls state.json every 60s (reachable from phone)",

@@ -1,18 +1,18 @@
 {
-  "builtAt": "Fri, 25 Dec 2026 16:09:32 UTC",
-  "syncedAt": "2026-12-25T16:09:31.969Z",
-  "ledgerHash": "1663a4d27228270ab62d5590b5f60140074e759fa5b8d3333621e46338728f44",
-  "tasks": 74,
-  "tabac": 41,
+  "builtAt": "Fri, 25 Dec 2026 18:53:16 UTC",
+  "syncedAt": "2026-12-25T18:53:16.400Z",
+  "ledgerHash": "cca7b15c9f5982fb8392eea241fddd9190f9da730d192d6c2236928f58b86b98",
+  "tasks": 75,
+  "tabac": 42,
   "carrgo": 33,
   "byStatus": {
     "verified": 9,
     "blocked": 4,
-    "approved": 61
+    "approved": 62
   },
   "byPriority": {
     "P0": 4,
-    "P1": 7,
+    "P1": 8,
     "P5": 15,
     "P3": 19,
     "P6": 25,
@@ -36,7 +36,7 @@
     },
     {
       "role": "keyword",
-      "tasks": 10,
+      "tasks": 11,
       "awaiting": 0,
       "blocked": 0,
       "verified": 0
@@ -120,7 +120,7 @@
     }
   ],
   "botCount": 14,
-  "openFlags": 14,
+  "openFlags": 15,
   "blocked": 4,
   "awaitingApproval": 4,
   "appliedDecisionIds": [
@@ -221,16 +221,16 @@
   },
   "paperclip": {
     "upstream": {
-      "live": false,
-      "mode": null,
-      "exposure": null,
-      "backup": null
+      "live": true,
+      "mode": "authenticated",
+      "exposure": "private",
+      "backup": "ok"
     },
     "safe": {
-      "live": false
+      "live": true
     },
     "hermes": {
-      "live": false
+      "live": true
     },
     "companies": {
       "tabac": {
@@ -247,7 +247,7 @@
       }
     },
     "loaded": "rankings, tasks, targets to 28 Feb 2027, rules — both companies",
-    "checkedAt": "2026-12-25T16:09:31.969Z"
+    "checkedAt": "2026-12-25T18:53:16.400Z"
   },
   "sync": {
     "read": "page polls state.json every 60s (reachable from phone)",

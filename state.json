@@ -1,6 +1,6 @@
 {
-  "builtAt": "Fri, 25 Dec 2026 22:41:01 UTC",
-  "syncedAt": "2026-12-25T22:41:00.689Z",
+  "builtAt": "Fri, 25 Dec 2026 22:53:22 UTC",
+  "syncedAt": "2026-12-25T22:53:21.427Z",
   "ledgerHash": "a7e0877cd013668f3e407085c9d78366e324352a2f13f5589d7ed8a5eb79ed7a",
   "tasks": 82,
   "tabac": 46,
@@ -126,8 +126,9 @@
       "verified": 0
     }
   ],
-  "botCount": 15,
-  "openFlags": 15,
+  "botCount": 14,
+  "rolesIncludingChippy": 15,
+  "openFlags": 13,
   "blocked": 4,
   "awaitingApproval": 4,
   "appliedDecisionIds": [
@@ -234,27 +235,22 @@
       "backup": null
     },
     "safe": {
-      "live": false
+      "live": true
     },
     "hermes": {
-      "live": false
+      "live": true
     },
     "companies": {
       "tabac": {
-        "issues": 41,
-        "todo": 33,
-        "done": 6,
-        "blocked": 2
+        "ledgerJobs": 46
       },
       "carrgo": {
-        "issues": 33,
-        "todo": 28,
-        "done": 3,
-        "blocked": 2
-      }
+        "ledgerJobs": 36
+      },
+      "note": "derived from ledger; Paperclip snapshot may lag after restart"
     },
     "loaded": "rankings, tasks, targets to 28 Feb 2027, rules — both companies",
-    "checkedAt": "2026-12-25T22:41:00.689Z"
+    "checkedAt": "2026-12-25T22:53:21.427Z"
   },
   "sync": {
     "read": "page polls state.json every 60s (reachable from phone)",

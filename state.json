@@ -1,7 +1,7 @@
 {
-  "builtAt": "Fri, 25 Dec 2026 23:23:26 UTC",
-  "syncedAt": "2026-12-25T23:23:26.071Z",
-  "ledgerHash": "a7e0877cd013668f3e407085c9d78366e324352a2f13f5589d7ed8a5eb79ed7a",
+  "builtAt": "Fri, 25 Dec 2026 23:27:53 UTC",
+  "syncedAt": "2026-12-25T23:27:52.368Z",
+  "ledgerHash": "f596381e2bae11fea8d355877148a23f03459de2757e9102f16ff9544dc37011",
   "tasks": 82,
   "tabac": 46,
   "carrgo": 36,
@@ -206,6 +206,12 @@
     "dec-my346hcj-r9ly8xk",
     "dec-my346ipz-1rnf7db"
   ],
+  "tabacHumanChecker": {
+    "name": "Idnan Saleem (Umar, owner)",
+    "namedAt": "2026-12-25",
+    "decision": "D2",
+    "basis": "owner instruction 25 Dec 2026 \"Fix this also\" on the unnamed-checker banner; owner exact approval per change is the check; naming does not auto-approve any task"
+  },
   "decisionsApplied": 73,
   "reconciliation": {
     "ok": true,
@@ -258,7 +264,7 @@
       "note": "derived from ledger; Paperclip snapshot may lag after restart"
     },
     "loaded": "rankings, tasks, targets to 28 Feb 2027, rules — both companies",
-    "checkedAt": "2026-12-25T23:23:26.071Z"
+    "checkedAt": "2026-12-25T23:27:52.368Z"
   },
   "sync": {
     "read": "page polls state.json every 60s (reachable from phone)",

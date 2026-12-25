@@ -1,18 +1,141 @@
 {
-  "builtAt": "25 Dec 2026 14:48 UTC",
+  "builtAt": "Fri, 25 Dec 2026 15:00:11 UTC",
+  "syncedAt": "2026-12-25T15:00:11.096Z",
+  "ledgerHash": "84b9ffcab516be9c85e2b0df12b129531035796a99400fba1a7e7cce25a5db48",
   "tasks": 74,
   "tabac": 41,
   "carrgo": 33,
-  "bots": 14,
-  "openFlags": 20,
+  "byStatus": {
+    "verified": 9,
+    "blocked": 4,
+    "monitoring": 41,
+    "proposed": 20
+  },
+  "byPriority": {
+    "P0": 4,
+    "P1": 7,
+    "P5": 15,
+    "P3": 19,
+    "P6": 25,
+    "P2": 2,
+    "P4": 2
+  },
+  "bots": [
+    {
+      "role": "verifier",
+      "tasks": 19,
+      "awaiting": 16,
+      "blocked": 1,
+      "verified": 0
+    },
+    {
+      "role": "research",
+      "tasks": 13,
+      "awaiting": 0,
+      "blocked": 0,
+      "verified": 0
+    },
+    {
+      "role": "keyword",
+      "tasks": 10,
+      "awaiting": 4,
+      "blocked": 0,
+      "verified": 0
+    },
+    {
+      "role": "competitor-weakness",
+      "tasks": 6,
+      "awaiting": 0,
+      "blocked": 0,
+      "verified": 2
+    },
+    {
+      "role": "technical",
+      "tasks": 5,
+      "awaiting": 0,
+      "blocked": 1,
+      "verified": 1
+    },
+    {
+      "role": "compliance",
+      "tasks": 3,
+      "awaiting": 0,
+      "blocked": 0,
+      "verified": 2
+    },
+    {
+      "role": "serp-domination",
+      "tasks": 3,
+      "awaiting": 0,
+      "blocked": 0,
+      "verified": 2
+    },
+    {
+      "role": "keyword-ownership",
+      "tasks": 3,
+      "awaiting": 0,
+      "blocked": 2,
+      "verified": 0
+    },
+    {
+      "role": "content",
+      "tasks": 2,
+      "awaiting": 0,
+      "blocked": 0,
+      "verified": 2
+    },
+    {
+      "role": "link",
+      "tasks": 2,
+      "awaiting": 0,
+      "blocked": 0,
+      "verified": 0
+    },
+    {
+      "role": "chippy",
+      "tasks": 2,
+      "awaiting": 0,
+      "blocked": 0,
+      "verified": 0
+    },
+    {
+      "role": "ranking-recovery",
+      "tasks": 2,
+      "awaiting": 0,
+      "blocked": 0,
+      "verified": 0
+    },
+    {
+      "role": "experiment-intelligence",
+      "tasks": 2,
+      "awaiting": 0,
+      "blocked": 0,
+      "verified": 0
+    },
+    {
+      "role": "conversion",
+      "tasks": 2,
+      "awaiting": 0,
+      "blocked": 0,
+      "verified": 0
+    }
+  ],
+  "botCount": 14,
+  "openFlags": 24,
   "blocked": 4,
   "awaitingApproval": 24,
+  "appliedDecisionIds": [],
+  "decisionsApplied": 0,
+  "reconciliation": {
+    "ok": true,
+    "frozen": false
+  },
   "gsc": {
     "tabac": {
       "clicks": 334,
       "impressions": 11972,
       "ctr": 2.8,
-      "position": 11.0,
+      "position": 11,
       "period": "28 days, read 24 Dec 2026"
     },
     "carrgo": {
@@ -22,5 +145,9 @@
       "position": 32.9,
       "period": "28 days, read 24 Dec 2026"
     }
+  },
+  "sync": {
+    "read": "page polls state.json every 60s (reachable from phone)",
+    "write": "in-page queue -> local broker when reachable, else Send/Copy/Export to Chippy; applied IDs return via this feed"
   }
 }

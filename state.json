@@ -1,6 +1,6 @@
 {
-  "builtAt": "Fri, 25 Dec 2026 23:05:16 UTC",
-  "syncedAt": "2026-12-25T23:05:16.204Z",
+  "builtAt": "Fri, 25 Dec 2026 23:10:45 UTC",
+  "syncedAt": "2026-12-25T23:10:45.324Z",
   "ledgerHash": "a7e0877cd013668f3e407085c9d78366e324352a2f13f5589d7ed8a5eb79ed7a",
   "tasks": 82,
   "tabac": 46,
@@ -237,16 +237,16 @@
   },
   "paperclip": {
     "upstream": {
-      "live": true,
-      "mode": "authenticated",
-      "exposure": "private",
-      "backup": "ok"
+      "live": false,
+      "mode": null,
+      "exposure": null,
+      "backup": null
     },
     "safe": {
-      "live": true
+      "live": false
     },
     "hermes": {
-      "live": true
+      "live": false
     },
     "companies": {
       "tabac": {
@@ -258,7 +258,7 @@
       "note": "derived from ledger; Paperclip snapshot may lag after restart"
     },
     "loaded": "rankings, tasks, targets to 28 Feb 2027, rules — both companies",
-    "checkedAt": "2026-12-25T23:05:16.204Z"
+    "checkedAt": "2026-12-25T23:10:45.324Z"
   },
   "sync": {
     "read": "page polls state.json every 60s (reachable from phone)",

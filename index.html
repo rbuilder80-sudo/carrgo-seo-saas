@@ -159,10 +159,11 @@
       <div class="logo" aria-hidden="true">C</div>
       <div>
         <h1>Carrgo SEO Master AI</h1>
-        <small>Autonomous Rank Engine · carrgo.co.uk</small>
+        <small>Autonomous Rank Engine · carrgo.co.uk · www.tabacluxe.lu</small>
       </div>
     </div>
     <span class="pill"><span class="dot live" id="siteDot"></span><span id="sitePill">carrgo.co.uk — checking…</span></span>
+    <span class="pill"><span class="dot live" id="tabacDot"></span><span id="tabacPill">www.tabacluxe.lu — added 25 Dec 2026</span></span>
     <span class="pill"><span class="dot" id="engineDot"></span><span id="enginePill">Master agent — checking…</span></span>
   </div>
 </header>
@@ -631,7 +632,8 @@
       {label:"Homepage", url:LIVE+"/", test:function(t){return t.indexOf("G-QS3BEJ5G6K")>=0?"200 + GA4 tag":"200 (no GA4 tag)";}},
       {label:"Blog article #1", url:LIVE+"/blog/sea-freight-costs-2026.html", test:function(t){return t.length>500?"200":"suspiciously small";}},
       {label:"Blog article #2", url:LIVE+"/blog/china-uk-shipping-time-2026.html", test:function(t){return t.length>500?"200":"suspiciously small";}},
-      {label:"llms.txt (AI door)", url:LIVE+"/llms.txt", test:function(t){return t.length>500?"200 · "+t.length+" chars":"too small";}}
+      {label:"llms.txt (AI door)", url:LIVE+"/llms.txt", test:function(t){return t.length>500?"200 · "+t.length+" chars":"too small";}},
+      {label:"www.tabacluxe.lu homepage", url:"https://www.tabacluxe.lu/", test:function(t){return t.length>500?"200":"suspiciously small";}}
     ];
     var box=$("liveChecks");
     box.innerHTML=checks.map(function(c){

@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>SEO Control — Lock setup</title>
+<style>body{font-family:system-ui,Arial,sans-serif;background:#071426;color:#eef2f8;display:flex;justify-content:center;padding:24px}
+.card{max-width:480px;width:100%;background:#0d213f;border:1px solid #c9a22788;border-radius:18px;padding:28px}
+label{display:block;font-weight:700;color:#e8c766;margin:14px 0 6px}input,textarea{width:100%;box-sizing:border-box;padding:13px;border-radius:10px;border:1px solid #c9a22788;background:#081a33;color:#fff}
+button{width:100%;margin-top:20px;padding:14px;border:0;border-radius:10px;background:#e8c766;color:#071426;font-weight:800;cursor:pointer}
+textarea{height:130px;margin-top:16px;font-size:12px}</style></head><body>
+<form class="card" id="f"><h1>SEO Control lock setup</h1>
+<p>One-time setup. Your saved username and password are encrypted in this browser; only ciphertext is shown.</p>
+<label for="u">Username</label><input id="u" name="username" autocomplete="username" autocapitalize="none" required>
+<label for="p">Password</label><input id="p" name="password" type="password" autocomplete="current-password" required>
+<button type="submit">Encrypt setup</button>
+<label for="out">Encrypted setup code</label>
+<textarea id="out" readonly placeholder="Encrypted code appears here"></textarea>
+<p id="status" role="status"></p></form>
+<script>
+var JWK={"kty":"RSA","n":"xP7xBdi7oM1wQc7HvQEN86RFgXaX0VCAohR6lZM8ZgiINlpxY7odFThyMXZNKGVTlQ6KPQ_a-YpM1_LQwlSv0jyFC8NZI7s-NA64abDoSB-QsKDXlfoOyLXZekst6NPwdsXL1dAsToBq3rIee5wkiShUWbXcfLLQnyVsQU6VExYwxCCCHeH1I2Lg265pSCEau9aSctrTskQByt6BLB06dRa-_i_sVxxX8JBWbuhh0l71K8oKtG4AEFpEL0Dq8v5BjKwzOBlRkutplmk8Jwz0Lr7WC8bULt6jns9efjinT1qX1y4U0wlsKLAj3aNuJRqC4zRbCcybcPG835qUtEj6LP8ZL4ENEivGMNSzt5gZECZPtCK4s96CCJ8jzaH0eg_YAXQ3Gy6Lrnrfx_G1Mk-hqqeQiHe0Z9LQ7pDV5--s1ipbGOEaTQ273cvlWWKgd8NJ00F6i-tDyly_pbm-XKVIpsoXldZ1kRKSS74nGywNXBoG7DwWl4_WTSiyj0-8IK51","e":"AQAB"}, NONCE="b3326f4ee0b4b10a12890b829a706789";
+function b64(buf){var s='';new Uint8Array(buf).forEach(function(c){s+=String.fromCharCode(c)});return btoa(s)}
+document.getElementById('f').addEventListener('submit',async function(ev){
+ ev.preventDefault();
+ var status=document.getElementById('status');
+ try{
+  var key=await crypto.subtle.importKey('jwk',JWK,{name:'RSA-OAEP',hash:'SHA-256'},false,['encrypt']);
+  var payload=JSON.stringify({username:document.getElementById('u').value,password:document.getElementById('p').value,nonce:NONCE,ts:Date.now()});
+  var cipher=await crypto.subtle.encrypt({name:'RSA-OAEP'},key,new TextEncoder().encode(payload));
+  document.getElementById('out').value='SAAS-LOCK-SETUP-v1:'+b64(cipher);
+  document.getElementById('p').value='';
+  status.textContent='Encrypted. Setup code ready.';
+ }catch(e){status.textContent='Encryption failed.';}
+});
+</script></body></html>

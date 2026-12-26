@@ -1,6 +1,6 @@
 {
-  "builtAt": "Sat, 26 Dec 2026 08:08:29 UTC",
-  "syncedAt": "2026-12-26T08:08:28.714Z",
+  "builtAt": "Sat, 26 Dec 2026 09:47:41 UTC",
+  "syncedAt": "2026-12-26T09:47:40.636Z",
   "ledgerHash": "fce28cb79e3a5d9390e20deaff6b0535e54edf172d677284dfd9efe1cc38ae93",
   "tasks": 107,
   "tabac": 58,
@@ -129,7 +129,7 @@
   ],
   "botCount": 14,
   "rolesIncludingChippy": 15,
-  "openFlags": 13,
+  "openFlags": 15,
   "blocked": 4,
   "awaitingApproval": 23,
   "appliedDecisionIds": [
@@ -281,7 +281,7 @@
       "note": "derived from ledger; Paperclip snapshot may lag after restart"
     },
     "loaded": "rankings, tasks, targets to 28 Feb 2027, rules — both companies",
-    "checkedAt": "2026-12-26T08:08:28.714Z"
+    "checkedAt": "2026-12-26T09:47:40.636Z"
   },
   "sync": {
     "read": "page polls state.json every 60s (reachable from phone)",

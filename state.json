@@ -1,15 +1,15 @@
 {
-  "builtAt": "Sat, 26 Dec 2026 09:47:41 UTC",
-  "syncedAt": "2026-12-26T09:47:40.636Z",
-  "ledgerHash": "fce28cb79e3a5d9390e20deaff6b0535e54edf172d677284dfd9efe1cc38ae93",
+  "builtAt": "Sat, 26 Dec 2026 11:41:32 UTC",
+  "syncedAt": "2026-12-26T11:41:31.138Z",
+  "ledgerHash": "f84a080eb9f6c76b61f07e47458b03c32d059303d18987d8d779f587ba55a74d",
   "tasks": 107,
   "tabac": 58,
   "carrgo": 49,
   "byStatus": {
-    "verified": 9,
-    "blocked": 4,
+    "verified": 29,
+    "blocked": 6,
     "approved": 71,
-    "awaiting-approval": 23
+    "rejected": 1
   },
   "byPriority": {
     "P0": 11,
@@ -24,9 +24,9 @@
     {
       "role": "keyword",
       "tasks": 23,
-      "awaiting": 11,
+      "awaiting": 0,
       "blocked": 0,
-      "verified": 0
+      "verified": 11
     },
     {
       "role": "verifier",
@@ -38,9 +38,9 @@
     {
       "role": "research",
       "tasks": 14,
-      "awaiting": 1,
+      "awaiting": 0,
       "blocked": 0,
-      "verified": 0
+      "verified": 1
     },
     {
       "role": "chippy",
@@ -52,43 +52,43 @@
     {
       "role": "technical",
       "tasks": 7,
-      "awaiting": 2,
+      "awaiting": 0,
       "blocked": 1,
-      "verified": 1
+      "verified": 3
     },
     {
       "role": "competitor-weakness",
       "tasks": 7,
-      "awaiting": 1,
+      "awaiting": 0,
       "blocked": 0,
-      "verified": 2
+      "verified": 3
     },
     {
       "role": "keyword-ownership",
       "tasks": 5,
-      "awaiting": 2,
+      "awaiting": 0,
       "blocked": 2,
-      "verified": 0
+      "verified": 2
     },
     {
       "role": "compliance",
       "tasks": 4,
-      "awaiting": 1,
+      "awaiting": 0,
       "blocked": 0,
       "verified": 2
     },
     {
       "role": "content",
       "tasks": 4,
-      "awaiting": 2,
+      "awaiting": 0,
       "blocked": 0,
-      "verified": 2
+      "verified": 4
     },
     {
       "role": "link",
       "tasks": 4,
-      "awaiting": 2,
-      "blocked": 0,
+      "awaiting": 0,
+      "blocked": 2,
       "verified": 0
     },
     {
@@ -101,9 +101,9 @@
     {
       "role": "conversion",
       "tasks": 3,
-      "awaiting": 1,
+      "awaiting": 0,
       "blocked": 0,
-      "verified": 0
+      "verified": 1
     },
     {
       "role": "ranking-recovery",
@@ -130,8 +130,8 @@
   "botCount": 14,
   "rolesIncludingChippy": 15,
   "openFlags": 15,
-  "blocked": 4,
-  "awaitingApproval": 23,
+  "blocked": 6,
+  "awaitingApproval": 0,
   "appliedDecisionIds": [
     "dec-my3411sw-tpxjqkw",
     "dec-my341nx3-ik8un6y",
@@ -281,7 +281,7 @@
       "note": "derived from ledger; Paperclip snapshot may lag after restart"
     },
     "loaded": "rankings, tasks, targets to 28 Feb 2027, rules — both companies",
-    "checkedAt": "2026-12-26T09:47:40.636Z"
+    "checkedAt": "2026-12-26T11:41:31.138Z"
   },
   "sync": {
     "read": "page polls state.json every 60s (reachable from phone)",

@@ -1,7 +1,7 @@
 {
-  "builtAt": "Sat, 26 Dec 2026 07:33:09 UTC",
-  "syncedAt": "2026-12-26T07:33:08.602Z",
-  "ledgerHash": "29e1b32324482b3d88f6bbfc0aae6e4f7b23a1733e42d0f20bf2e30c1869d133",
+  "builtAt": "Sat, 26 Dec 2026 08:08:29 UTC",
+  "syncedAt": "2026-12-26T08:08:28.714Z",
+  "ledgerHash": "fce28cb79e3a5d9390e20deaff6b0535e54edf172d677284dfd9efe1cc38ae93",
   "tasks": 107,
   "tabac": 58,
   "carrgo": 49,
@@ -214,8 +214,8 @@
     "basis": "owner instruction 25 Dec 2026 \"Fix this also\" on the unnamed-checker banner; owner exact approval per change is the check; naming does not auto-approve any task"
   },
   "autonomous": {
-    "date": "2026-12-25",
-    "runAt": "2026-12-25T23:48:21.599Z",
+    "date": "2026-12-26",
+    "runAt": "2026-12-26T08:06:44.342Z",
     "mode": "live",
     "found": 44,
     "actioned": 44,
@@ -260,16 +260,16 @@
   },
   "paperclip": {
     "upstream": {
-      "live": false,
-      "mode": null,
-      "exposure": null,
-      "backup": null
+      "live": true,
+      "mode": "authenticated",
+      "exposure": "private",
+      "backup": "ok"
     },
     "safe": {
-      "live": false
+      "live": true
     },
     "hermes": {
-      "live": false
+      "live": true
     },
     "companies": {
       "tabac": {
@@ -281,7 +281,7 @@
       "note": "derived from ledger; Paperclip snapshot may lag after restart"
     },
     "loaded": "rankings, tasks, targets to 28 Feb 2027, rules — both companies",
-    "checkedAt": "2026-12-26T07:33:08.602Z"
+    "checkedAt": "2026-12-26T08:08:28.714Z"
   },
   "sync": {
     "read": "page polls state.json every 60s (reachable from phone)",
